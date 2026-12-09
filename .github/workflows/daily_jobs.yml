@@ -12,6 +12,8 @@ on:
           - all
           - engineering
           - annotation
+  schedule:
+    - cron: '5 3-15 * * *'  # Hourly 8:35 AM - 8:35 PM IST (LinkedIn + JSearch + ATS)
 
 permissions:
   contents: read
