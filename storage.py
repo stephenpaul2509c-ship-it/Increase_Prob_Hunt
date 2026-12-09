@@ -9,6 +9,7 @@ import os
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from datetime import datetime, timezone
 
 COLLECTIONS = ('shown_jobs', 'job_tracker', 'applied_emails', 'tailored_resumes',
@@ -63,9 +64,25 @@ def reconcile(before, edited, current, path='history'):
     return copy.deepcopy(edited)
 
 
+def _normalize_db_url(raw_url: str | None) -> str | None:
+    if not raw_url:
+        return raw_url
+    url = str(raw_url).strip()
+    if url.startswith("psql "):
+        url = url[5:].strip()
+    if url.startswith("DATABASE_URL="):
+        url = url.split("=", 1)[1].strip()
+    url = url.strip("'\"")
+    if url.startswith(("postgres://", "postgresql://")):
+        parts = urlsplit(url)
+        query_pairs = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=False) if k != "channel_binding"]
+        url = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query_pairs), parts.fragment))
+    return url
+
+
 class Repository:
     def __init__(self, url=None):
-        self.url = url or os.getenv('DATABASE_URL') or os.getenv('JOB_HUNTER_DB')
+        self.url = _normalize_db_url(url or os.getenv('DATABASE_URL') or os.getenv('JOB_HUNTER_DB'))
         if not self.url:
             if os.getenv('RENDER') or os.getenv('GITHUB_ACTIONS'):
                 raise RuntimeError('DATABASE_URL is required on Render and cloud runners; ephemeral storage is unsafe.')
