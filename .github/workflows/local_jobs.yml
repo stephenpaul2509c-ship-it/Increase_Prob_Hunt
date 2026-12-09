@@ -1,0 +1,60 @@
+name: Local Naukri & Indeed Job Hunter (Self-Hosted PC)
+
+on:
+  workflow_dispatch:
+    inputs:
+      track:
+        description: 'Job track to hunt (all, engineering, or annotation)'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - engineering
+          - annotation
+  schedule:
+    - cron: '30 3-12 * * *'  # Hourly 9:00 AM - 6:00 PM IST
+
+permissions:
+  contents: read
+
+concurrency:
+  group: job-hunter-local_jobs
+  cancel-in-progress: false
+
+jobs:
+  hunt-local:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Job Hunter with Local Scrapers
+        shell: powershell
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_ANNOTATION_BOT_TOKEN: ${{ secrets.TELEGRAM_ANNOTATION_BOT_TOKEN }}
+          TELEGRAM_ANNOTATION_CHAT_ID: ${{ secrets.TELEGRAM_ANNOTATION_CHAT_ID }}
+          GEMINI_MODEL: "gemini-3.8-flash"
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NVIDIA_MODEL: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+          LOOKBACK_SECONDS: "14400"
+          ENABLE_LOCAL_SCRAPERS: "true"
+          LOCAL_ONLY_SCRAPERS: "true"
+          HUNT_TRACK: ${{ github.event.inputs.track || 'all' }}
+        run: |
+          if (-not (Test-Path .venv)) {
+            python -m venv .venv
+          }
+          .\.venv\Scripts\pip.exe install -r requirements.txt
+          .\.venv\Scripts\python.exe -m playwright install chromium
+          .\.venv\Scripts\python.exe hunter.py

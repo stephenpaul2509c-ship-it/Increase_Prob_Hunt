@@ -1,0 +1,65 @@
+name: Fast Direct ATS Poller (Greenhouse / Lever / Ashby)
+
+on:
+  workflow_dispatch:
+    inputs:
+      track:
+        description: 'Job track to hunt (all, engineering, or annotation)'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - engineering
+          - annotation
+  schedule:
+    - cron: '*/15 3-17 * * *'  # Every 15 min from 8:30 AM to 11:30 PM IST
+
+permissions:
+  contents: read
+
+concurrency:
+  group: job-hunter-fast-ats
+  cancel-in-progress: false
+
+jobs:
+  fast-ats:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run Fast ATS Poller
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_ANNOTATION_BOT_TOKEN: ${{ secrets.TELEGRAM_ANNOTATION_BOT_TOKEN }}
+          TELEGRAM_ANNOTATION_CHAT_ID: ${{ secrets.TELEGRAM_ANNOTATION_CHAT_ID }}
+          GEMINI_MODEL: "gemini-3.8-flash"
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NVIDIA_MODEL: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+          RESUME_TEXT: ${{ secrets.RESUME_TEXT }}
+          CANDIDATE_NAME: ${{ secrets.CANDIDATE_NAME }}
+          ATS_ONLY_SCRAPERS: "true"
+          ENABLE_LOCAL_SCRAPERS: "false"
+          ENABLE_ATS_SCRAPER: "true"
+          ATS_LOOKBACK_HOURS: "24"
+          ATS_ALLOW_GLOBAL_REMOTE: "true"
+          ATS_INCLUDE_UNDATED: "false"
+          ATS_MIN_MATCH_SCORE: "80"
+          HUNT_TRACK: ${{ github.event.inputs.track || 'all' }}
+        run: |
+          python hunter.py

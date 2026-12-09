@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <script src="/auth.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Stephen's AI Job Hunter • Analytics & Application Tracker</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            },
+            dark: {
+              900: '#0B0F19',
+              800: '#111827',
+              700: '#1F2937',
+              600: '#374151'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbars & smooth transitions */
+    html, body {
+      overflow-x: hidden;
+      max-width: 100vw;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0f19; }
+    ::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .badge-linkedin { background: rgba(10, 102, 194, 0.2); color: #60a5fa; border: 1px solid rgba(10, 102, 194, 0.3); }
+    .badge-internshala { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-naukri { background: rgba(79, 70, 229, 0.2); color: #a5b4fc; border: 1px solid rgba(79, 70, 229, 0.3); }
+    .badge-indeed { background: rgba(37, 99, 235, 0.2); color: #93c5fd; border: 1px solid rgba(37, 99, 235, 0.3); }
+    .badge-foundit { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .badge-direct { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+  </style>
+</head>
+<body class="bg-[#0B0F19] text-slate-100 font-sans min-h-screen antialiased flex flex-col selection:bg-brand-500 selection:text-white overflow-x-hidden">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-[#0B0F19]/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+      
+      <!-- Brand & Status -->
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 text-white font-bold text-base sm:text-lg shrink-0">
+          <i data-lucide="radar" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <h1 class="text-sm sm:text-lg font-bold text-white tracking-tight truncate">AI Job Hunter</h1>
+            <span class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse mr-1 sm:mr-1.5"></span>
+              Live
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 hidden sm:block truncate">Stephen Paul R • 1 YOE CV / ML / GeoAI Command Center</p>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- Phone Access Button (hide on mobile) -->
+        <button onclick="openMobileModal()" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 hover:text-white transition border border-slate-700">
+          <i data-lucide="smartphone" class="w-4 h-4 text-indigo-400"></i>
+          <span>Phone</span>
+        </button>
+
+        <!-- View Replies Button (High Priority!) -->
+        <button onclick="openRecruiterRepliesModal()" id="viewRepliesHeaderBtn" class="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-xs font-semibold text-amber-300 border border-amber-500/30 transition shadow-sm" title="View all recruiter replies & active conversations">
+          <i data-lucide="message-square-check" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>Replies (<span id="headerRepliesCount">0</span>)</span>
+        </button>
+
+        <!-- Check Email Replies Button -->
+        <button id="checkRepliesBtn" onclick="checkEmailReplies()" class="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-xs font-semibold text-emerald-300 border border-emerald-500/30 transition shadow-sm" title="Check Gmail for recruiter responses">
+          <i data-lucide="mail-search" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span class="hidden sm:inline">Check Replies</span>
+        </button>
+
+        <!-- Git Sync Button -->
+        <button id="syncBtn" onclick="syncWithGit()" class="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 hover:text-white transition border border-slate-700" title="Sync latest job cards from GitHub">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span class="hidden md:inline">Sync</span>
+        </button>
+
+        <!-- Adaptive Rules Button -->
+        <button onclick="openAdaptiveRulesModal()" class="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-xs font-semibold text-rose-300 border border-rose-500/30 transition shadow-sm" title="View & manage AI Hunter learned blocklist">
+          <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-rose-400"></i>
+          <span class="hidden sm:inline">Rules (<span id="adaptiveRulesCount">0</span>)</span>
+        </button>
+
+        <!-- Resume Studio Button -->
+        <a href="/resume-builder.html" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-xs font-bold text-white transition shadow-sm" title="Open ATS Resume Studio & Optimizer">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-white"></i>
+          <span>Resume Studio</span>
+        </a>
+
+        <!-- Export CSV Button -->
+        <a href="/api/export" download class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition shadow-sm">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>CSV</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6">
+
+    <!-- KPI STATS CARDS -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+      
+      <!-- Card 1: Total Jobs -->
+      <div class="glass-card rounded-xl sm:rounded-2xl p-3 sm:p-5 relative overflow-hidden group">
+        <div class="flex items-center justify-between text-slate-400 mb-1.5 sm:mb-2">
+          <span class="text-[10px] sm:text-xs font-medium uppercase tracking-wider truncate">Total Roles</span>
+          <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 shrink-0">
+            <i data-lucide="briefcase" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-1.5 sm:gap-2">
+          <span id="metricTotalJobs" class="text-xl sm:text-3xl font-extrabold text-white">0</span>
+          <span class="text-[10px] sm:text-xs text-indigo-400 font-medium">≥90% fit</span>
+        </div>
+        <div class="text-[10px] sm:text-[11px] text-slate-400 mt-1.5 sm:mt-2 truncate">
+          <span>Pan-India • Multi-source</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Outreach Sent -->
+      <div class="glass-card rounded-xl sm:rounded-2xl p-3 sm:p-5 relative overflow-hidden group">
+        <div class="flex items-center justify-between text-slate-400 mb-1.5 sm:mb-2">
+          <span class="text-[10px] sm:text-xs font-medium uppercase tracking-wider truncate">Applied</span>
+          <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 shrink-0">
+            <i data-lucide="mail-check" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-1.5 sm:gap-2">
+          <span id="metricTotalEmails" class="text-xl sm:text-3xl font-extrabold text-white">0</span>
+          <span class="text-[10px] sm:text-xs text-emerald-400 font-medium">Outreach</span>
+        </div>
+        <div class="text-[10px] sm:text-[11px] text-slate-400 mt-1.5 sm:mt-2 truncate">
+          <span>PDF Resume Dispatched</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Active Callbacks / Replies -->
+      <div onclick="openRecruiterRepliesModal()" class="glass-card rounded-xl sm:rounded-2xl p-3 sm:p-5 relative overflow-hidden group cursor-pointer hover:border-amber-500/50 hover:bg-slate-800/60 transition shadow-sm hover:shadow-amber-500/10" title="Click to view all recruiter replies & active conversations">
+        <div class="flex items-center justify-between text-slate-400 mb-1.5 sm:mb-2">
+          <span class="text-[10px] sm:text-xs font-medium uppercase tracking-wider group-hover:text-amber-300 transition truncate">Replies</span>
+          <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-amber-500/10 group-hover:bg-amber-500/20 flex items-center justify-center text-amber-400 transition shrink-0">
+            <i data-lucide="message-square-text" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-1.5 sm:gap-2">
+          <span id="metricCallbacks" class="text-xl sm:text-3xl font-extrabold text-white group-hover:text-amber-400 transition">0</span>
+          <span class="text-[10px] sm:text-xs text-amber-400 font-medium">Active</span>
+        </div>
+        <div class="text-[10px] sm:text-[11px] text-slate-400 mt-1.5 sm:mt-2 flex items-center justify-between gap-1">
+          <span class="truncate">Recruiter chats</span>
+          <span class="text-[9px] sm:text-[10px] font-bold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-1.5 py-0.5 rounded group-hover:bg-amber-500/20 flex items-center gap-0.5 shrink-0">
+            View <i data-lucide="arrow-right" class="w-2.5 h-2.5"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 4: Daily Ingestion -->
+      <div class="glass-card rounded-xl sm:rounded-2xl p-3 sm:p-5 relative overflow-hidden group">
+        <div class="flex items-center justify-between text-slate-400 mb-1.5 sm:mb-2">
+          <span class="text-[10px] sm:text-xs font-medium uppercase tracking-wider truncate">Channels</span>
+          <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 shrink-0">
+            <i data-lucide="layers" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-1.5 sm:gap-2">
+          <span id="metricPlatforms" class="text-xl sm:text-3xl font-extrabold text-white">5</span>
+          <span class="text-[10px] sm:text-xs text-cyan-400 font-medium">Platforms</span>
+        </div>
+        <div class="text-[10px] sm:text-[11px] text-slate-400 mt-1.5 sm:mt-2 truncate">
+          <span>Zero runner overlap</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CHARTS SECTION -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      
+      <!-- Chart 1: Day-wise Hunt Volume -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 lg:col-span-2 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-sm font-semibold text-white flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 text-indigo-400"></i>
+              Daily Job Scout Volume (Day-wise Timeline)
+            </h2>
+            <p class="text-xs text-slate-400">Click any day bar to filter the job feed below</p>
+          </div>
+          <span class="text-xs text-slate-400 bg-slate-800 px-2 py-1 rounded-md">Past 20 Days</span>
+        </div>
+        <div class="h-56 sm:h-64 w-full">
+          <canvas id="dailyChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 2: Platform Distribution -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-sm font-semibold text-white flex items-center gap-2">
+              <i data-lucide="pie-chart" class="w-4 h-4 text-emerald-400"></i>
+              Platform Breakdown
+            </h2>
+            <p class="text-xs text-slate-400">Scouted channels</p>
+          </div>
+        </div>
+        <div class="h-56 sm:h-64 w-full flex items-center justify-center">
+          <canvas id="platformChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SEARCH & CONTROLS TOOLBAR -->
+    <div class="glass-card rounded-xl sm:rounded-2xl p-3 sm:p-4 space-y-3">
+      <!-- DUAL TRACK ROUTING PILLS (Phase 6) -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar border-b border-slate-800/80 pb-2.5">
+        <span class="text-xs text-slate-400 font-semibold mr-1 flex items-center gap-1 shrink-0">
+          <i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-400"></i> Pipeline Track:
+        </span>
+        <button id="trackBtnAll" onclick="setTrackFilter('all')" class="px-3.5 py-1.5 rounded-xl text-xs transition border flex items-center gap-1.5 bg-gradient-to-r from-indigo-600 to-indigo-500 text-white font-bold shadow-md shadow-indigo-500/20 border-indigo-400/40 shrink-0">
+          <span>All Roles</span>
+          <span id="trackCountAll" class="px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 font-mono font-bold">0</span>
+        </button>
+        <button id="trackBtnEngineering" onclick="setTrackFilter('engineering')" class="px-3.5 py-1.5 rounded-xl text-xs transition border flex items-center gap-1.5 bg-slate-900/90 text-slate-400 hover:text-white border-slate-800 hover:border-slate-700 font-medium shrink-0">
+          <span>🧠 Engineering Roles</span>
+          <span id="trackCountEngineering" class="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-800 font-mono font-bold">0</span>
+        </button>
+        <button id="trackBtnAnnotation" onclick="setTrackFilter('annotation')" class="px-3.5 py-1.5 rounded-xl text-xs transition border flex items-center gap-1.5 bg-slate-900/90 text-slate-400 hover:text-white border-slate-800 hover:border-slate-700 font-medium shrink-0">
+          <span>🏷️ Data Annotation & RLHF</span>
+          <span id="trackCountAnnotation" class="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-800 font-mono font-bold">0</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 sm:gap-3">
+        
+        <!-- Search Input -->
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input 
+            type="text" 
+            id="searchInput" 
+            oninput="handleSearch()"
+            placeholder="Search by title, company, skills (e.g. CV, PyTorch)..."
+            class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-8 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition"
+          >
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Filter Selectors: 2x2 grid on mobile, flex on desktop -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+          <!-- Platform Filter -->
+          <select id="platformFilter" onchange="applyFilters()" class="w-full sm:w-auto bg-slate-900 border border-slate-700 text-xs rounded-xl px-2.5 py-2 text-slate-200 focus:outline-none focus:border-indigo-500 truncate">
+            <option value="ALL">All Platforms</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="Internshala">Internshala</option>
+            <option value="Naukri">Naukri</option>
+            <option value="Indeed">Indeed</option>
+            <option value="Foundit">Foundit</option>
+            <option value="Direct">Direct Outreach</option>
+          </select>
+
+          <!-- Status Filter -->
+          <select id="statusFilter" onchange="applyFilters()" class="w-full sm:w-auto bg-slate-900 border border-slate-700 text-xs rounded-xl px-2.5 py-2 text-slate-200 focus:outline-none focus:border-indigo-500 truncate">
+            <option value="ALL">All Statuses</option>
+            <option value="alerted">🟡 Alerted</option>
+            <option value="applied">✉️ Applied</option>
+            <option value="replied">🟢 Replied!</option>
+            <option value="interview">🔵 Interview</option>
+            <option value="offer">🟣 Offer</option>
+            <option value="rejected">⚪ Rejected</option>
+            <option value="flagged">🚫 Blocked</option>
+          </select>
+
+          <!-- Apply Type Filter -->
+          <select id="applyTypeFilter" onchange="applyFilters()" class="w-full sm:w-auto bg-slate-900 border border-slate-700 text-xs rounded-xl px-2.5 py-2 text-slate-200 focus:outline-none focus:border-indigo-500 truncate col-span-2 sm:col-span-1">
+            <option value="ALL">All Application Types</option>
+            <option value="Easy Apply">⚡ Easy Apply (In-App)</option>
+            <option value="Company Website">🔗 Company Website</option>
+          </select>
+
+          <!-- Recruiter Email Only Toggle -->
+          <button id="emailToggleBtn" onclick="toggleEmailFilter()" class="w-full sm:w-auto flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs bg-slate-900 border border-slate-700 text-slate-300 hover:text-white transition">
+            <i data-lucide="mail" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span>Has Email</span>
+          </button>
+
+          <!-- Hide Flagged / Blocked Toggle -->
+          <button id="hideFlaggedToggleBtn" onclick="toggleHideFlagged()" class="w-full sm:w-auto flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs bg-rose-500/10 border border-rose-500/30 text-rose-300 hover:text-white transition" title="Toggle visibility of flagged/disliked roles">
+            <i data-lucide="eye-off" class="w-3.5 h-3.5 text-rose-400"></i>
+            <span id="hideFlaggedText">Hide Blocked</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- DAY-WISE QUICK PILLS STRIP -->
+      <div class="pt-2 border-t border-slate-800/80">
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 text-xs no-scrollbar" id="datePillsContainer">
+          <!-- Dynamically generated date pills -->
+        </div>
+      </div>
+    </div>
+
+    <!-- FEED HEADER & COUNT -->
+    <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+      <div>
+        Showing <span id="visibleJobsCount" class="font-bold text-white">0</span> matching roles 
+        <span id="activeFilterLabel" class="text-indigo-400 font-medium"></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span>Sort:</span>
+        <select id="sortSelect" onchange="applyFilters()" class="bg-transparent text-slate-300 font-medium cursor-pointer focus:outline-none">
+          <option value="newest" class="bg-slate-900">Newest Scouted First</option>
+          <option value="oldest" class="bg-slate-900">Oldest First</option>
+          <option value="company" class="bg-slate-900">Company (A-Z)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- JOB CARDS LIST -->
+    <div id="jobsContainer" class="space-y-3">
+      <!-- Loading Skeleton -->
+      <div class="glass-card rounded-2xl p-8 text-center text-slate-400 flex flex-col items-center justify-center space-y-3">
+        <div class="w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+        <p class="text-sm">Loading curated job log & application pipeline...</p>
+      </div>
+    </div>
+
+    <!-- PAGINATION / LOAD MORE -->
+    <div id="loadMoreContainer" class="hidden text-center py-4">
+      <button onclick="loadMoreJobs()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 hover:text-white transition border border-slate-700">
+        Load More Roles
+      </button>
+    </div>
+
+  </main>
+
+  <!-- MOBILE CONNECT MODAL -->
+  <div id="mobileModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card bg-[#111827] border border-slate-700 rounded-3xl max-w-sm w-full p-6 text-center space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-400 mx-auto flex items-center justify-center">
+        <i data-lucide="smartphone" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <h3 class="text-base font-bold text-white">Access Dashboard on Phone</h3>
+        <p class="text-xs text-slate-400 mt-1">Connect your phone to the same Wi-Fi as this laptop and open:</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 text-sm font-mono text-indigo-300 select-all flex items-center justify-between">
+        <span id="phoneUrlText">http://192.168.1.6:5050</span>
+        <button onclick="copyPhoneUrl()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded">Copy</button>
+      </div>
+      <p class="text-[11px] text-slate-500">You can inspect all scouted jobs, update reply statuses, and track recruiter calls directly from your phone!</p>
+      <button onclick="closeMobileModal()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- EMAIL & APPLICATION DOSSIER MODAL -->
+  <div id="emailDossierModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="glass-card bg-[#111827] border border-slate-700 rounded-2xl sm:rounded-3xl max-w-2xl w-full p-4 sm:p-6 space-y-3 sm:space-y-4 my-auto shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      
+      <!-- Close Button -->
+      <button onclick="closeEmailDossier()" class="absolute right-3.5 top-3.5 text-slate-400 hover:text-white p-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Header: Title & Company -->
+      <div class="pr-8 space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="modalPlatformBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider badge-linkedin">Platform</span>
+          <span id="modalApplyTypeBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wide bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">⚡ Easy Apply</span>
+          <span id="modalStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Applied</span>
+          <span id="modalTimeBadge" class="text-xs text-slate-400">Date</span>
+        </div>
+        <h2 id="modalRoleTitle" class="text-base sm:text-xl font-bold text-white tracking-tight">Role Name</h2>
+        <div class="flex items-center gap-2 text-xs sm:text-sm text-indigo-400 font-semibold">
+          <i data-lucide="building-2" class="w-4 h-4"></i>
+          <span id="modalCompanyName">Company Name</span>
+        </div>
+      </div>
+
+      <!-- Company Intelligence & AmbitionBox Rating Hub -->
+      <div class="p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-slate-900 border border-slate-800 space-y-2.5 sm:space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span class="flex items-center gap-1 text-[11px] sm:text-xs text-slate-300 font-medium bg-slate-950 px-2 py-1 rounded-lg border border-slate-800">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-400"></i>
+              <span id="modalLocationText">Location</span>
+            </span>
+            <span id="modalScaleBadge" class="text-[11px] sm:text-xs font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 px-2 py-1 rounded-lg">
+              🏢 Scale
+            </span>
+          </div>
+
+          <!-- AmbitionBox & Candidate Question Links -->
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
+            <a id="modalAmbitionboxLink" href="#" target="_blank" rel="noopener noreferrer" class="px-2 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-semibold transition flex items-center justify-center gap-1" title="View company ratings & employee reviews">
+              <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400"></i>
+              <span id="modalAmbitionboxText" class="truncate">AmbitionBox</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+            <a id="modalInterviewQsLink" href="#" target="_blank" rel="noopener noreferrer" class="px-2 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition flex items-center justify-center gap-1" title="View candidate interview questions on AmbitionBox">
+              <i data-lucide="help-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span class="truncate">Interview Qs</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+            <a id="modalGlassdoorLink" href="#" target="_blank" rel="noopener noreferrer" class="col-span-2 sm:col-span-1 px-2 py-1.5 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs font-semibold transition flex items-center justify-center gap-1" title="View Glassdoor employee reviews & salary insights">
+              <i data-lucide="briefcase" class="w-3.5 h-3.5 text-blue-400"></i>
+              <span class="truncate">Glassdoor Reviews</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Tailored Interview Prep Guide -->
+        <div class="space-y-2 pt-2 border-t border-slate-800">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+              <i data-lucide="compass" class="w-3.5 h-3.5 text-indigo-400"></i>
+              Interview Rounds & Strategy (Tailored for Stephen - 1 YOE CV/ML)
+            </span>
+            <a id="modalGoogleInterviewLink" href="#" target="_blank" rel="noopener noreferrer" class="text-[11px] text-indigo-400 hover:text-indigo-300 flex items-center gap-1 font-medium">
+              <span>Google Interview Search</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+          <div id="modalInterviewPrepDetails" class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 space-y-2">
+            <!-- Dynamically populated interview prep guide -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Recruiter Email Details Card -->
+      <div id="modalEmailBox" class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-slate-400 font-medium flex items-center gap-1.5">
+            <i data-lucide="mail" class="w-3.5 h-3.5 text-emerald-400"></i>
+            Recipient Recruiter / HR Contact:
+          </span>
+          <button onclick="copyModalEmail()" class="text-[11px] text-indigo-400 hover:text-indigo-300 bg-slate-800 hover:bg-slate-700 px-2 py-0.5 rounded font-mono transition">Copy Email</button>
+        </div>
+        <div id="modalEmailAddress" class="text-sm font-mono text-emerald-400 font-bold break-all">hr@company.com</div>
+        <div class="text-[11px] text-slate-400">
+          <strong>Subject:</strong> <span id="modalSubject" class="text-slate-300">Application: Role - Stephen Paul R (1 YOE | CV, ML & GenAI)</span>
+        </div>
+        <div class="text-[11px] text-emerald-400/90 flex items-center gap-1.5 pt-1.5 border-t border-slate-800">
+          <i data-lucide="paperclip" class="w-3.5 h-3.5"></i>
+          <span>Official Resume Attached: <code>Stephen_Paul_R_Resume.pdf</code></span>
+        </div>
+      </div>
+
+      <!-- Incoming Recruiter Reply (if received) -->
+      <div id="modalReplyContainer" class="hidden p-3.5 rounded-2xl bg-emerald-950/40 border border-emerald-500/50 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+            <i data-lucide="message-square-check" class="w-4 h-4 text-emerald-400"></i>
+            Recruiter Reply Received!
+          </span>
+          <a id="modalReplyGmailLink" href="#" target="_blank" rel="noopener noreferrer" class="text-[11px] text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-semibold">
+            <span>Open in Gmail</span>
+            <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        </div>
+        <div class="text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-1">
+          <div><strong>From:</strong> <span id="modalReplySender" class="text-slate-200"></span></div>
+          <div><strong>Received:</strong> <span id="modalReplyDate" class="text-slate-300"></span></div>
+        </div>
+        <div id="modalReplySnippet" class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-200 whitespace-pre-wrap leading-relaxed max-h-36 overflow-y-auto italic font-sans">
+        </div>
+      </div>
+
+      <!-- Job Description & Requirements Snippet -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <i data-lucide="file-text" class="w-3.5 h-3.5 text-indigo-400"></i>
+            Job Description & Role Requirements
+          </h4>
+          <a id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="text-[11px] text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
+            <span>Open Job Post</span>
+            <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        </div>
+        <div id="modalJobDescription" class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 text-xs text-slate-300 leading-relaxed max-h-36 overflow-y-auto whitespace-pre-wrap font-sans">
+          Loading role requirements...
+        </div>
+      </div>
+
+      <!-- Pitch Sent to Recruiter -->
+      <div id="modalPitchContainer" class="space-y-1.5">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+          <i data-lucide="send" class="w-3.5 h-3.5 text-emerald-400"></i>
+          Outreach Pitch & Credentials Sent
+        </h4>
+        <div id="modalPitchText" class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 text-xs text-slate-300 leading-relaxed max-h-32 overflow-y-auto whitespace-pre-wrap">
+          Loading outreach pitch...
+        </div>
+      </div>
+
+      <!-- Recruiter Reply & Status Logger -->
+      <div class="p-3.5 rounded-2xl bg-indigo-950/30 border border-indigo-500/30 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-white flex items-center gap-1.5">
+            <i data-lucide="message-square-text" class="w-3.5 h-3.5 text-amber-400"></i>
+            Did you get a reply from this recruiter?
+          </span>
+          <select id="modalStatusSelect" class="bg-slate-900 border border-slate-700 text-xs rounded-lg px-2.5 py-1 text-slate-200 font-semibold focus:outline-none focus:border-indigo-500">
+            <option value="alerted">🟡 Alerted in Telegram</option>
+            <option value="applied">✉️ Applied</option>
+            <option value="replied">🟢 Recruiter Replied!</option>
+            <option value="interview">🔵 Interview Scheduled</option>
+            <option value="offer">🟣 Offer Received</option>
+            <option value="rejected">⚪ Rejected</option>
+          </select>
+        </div>
+        <textarea id="modalNotesInput" rows="2" placeholder="Paste recruiter reply message, feedback, or notes here (e.g. Recruiter replied asking for portfolio demo, scheduled round 1 for Monday)..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500"></textarea>
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 text-xs text-slate-400">
+            <span>Interview:</span>
+            <input type="date" id="modalInterviewDate" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-300 focus:outline-none focus:border-indigo-500">
+          </div>
+          <button onclick="saveModalChanges()" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white transition shadow">
+            Save Status & Notes
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
+        <button onclick="openFeedbackModal(currentDossierJobId)" class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-semibold transition flex items-center gap-1.5" title="Dislike this role and teach AI Hunter to block future matches">
+          <i data-lucide="thumbs-down" class="w-3.5 h-3.5 text-rose-400"></i>
+          <span>Don't Like This Role / Block</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <a id="modalTailorResumeBtn" href="#" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-xs font-bold text-white transition flex items-center gap-1.5 shadow-md shadow-emerald-600/20">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Tailor ATS Resume</span>
+          </a>
+          <a id="modalLinkedinSearch" href="#" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-400 hover:text-indigo-400 flex items-center gap-1">
+            <i data-lucide="user-search" class="w-3.5 h-3.5"></i>
+            <span>Search Recruiter</span>
+          </a>
+          <button onclick="closeEmailDossier()" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition">
+            Close
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ADAPTIVE FEEDBACK MODAL -->
+  <div id="adaptiveFeedbackModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="glass-card bg-[#111827] border border-slate-700 rounded-2xl sm:rounded-3xl max-w-lg w-full p-4 sm:p-6 space-y-3 sm:space-y-4 my-auto shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      
+      <!-- Close Button -->
+      <button onclick="closeAdaptiveFeedbackModal()" class="absolute right-4 top-4 text-slate-400 hover:text-white p-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Header -->
+      <div class="space-y-1">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg bg-rose-500/20 flex items-center justify-center text-rose-400">
+            <i data-lucide="shield-alert" class="w-4 h-4"></i>
+          </div>
+          <h2 class="text-base sm:text-lg font-bold text-white tracking-tight">Adaptive Feedback & Block</h2>
+        </div>
+        <p class="text-xs text-slate-400">Teach the AI Hunter to permanently block this role and similar jobs in future cloud and local runs.</p>
+      </div>
+
+      <!-- Target Job Pill -->
+      <div class="p-3 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
+        <div class="text-[11px] text-slate-400 uppercase font-semibold">Flagging Opening:</div>
+        <div id="fbModalJobTitle" class="text-sm font-bold text-white leading-tight">Role Name</div>
+        <div id="fbModalJobCompany" class="text-xs text-indigo-400 font-medium">Company Name</div>
+      </div>
+
+      <!-- Choose Block Scope -->
+      <div class="space-y-2">
+        <label class="text-xs font-bold uppercase tracking-wider text-slate-300">Choose What To Block In Future Runs:</label>
+        
+        <div class="space-y-2">
+          <!-- Option 1: Role Pattern -->
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 cursor-pointer transition">
+            <input type="radio" name="fbBlockType" value="role" checked class="mt-1 text-indigo-600 focus:ring-indigo-500">
+            <div class="flex-1 space-y-1">
+              <span class="text-xs font-bold text-white block">🚫 Block Similar Roles (Title Pattern)</span>
+              <p class="text-[11px] text-slate-400">Hunter drops any future opening containing this title phrase.</p>
+              <input type="text" id="fbInputRolePattern" class="w-full mt-1.5 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 font-mono">
+            </div>
+          </label>
+
+          <!-- Option 2: Entire Company -->
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 cursor-pointer transition">
+            <input type="radio" name="fbBlockType" value="company" class="mt-1 text-indigo-600 focus:ring-indigo-500">
+            <div class="flex-1 space-y-1">
+              <span class="text-xs font-bold text-white block">🏢 Block This Entire Company</span>
+              <p class="text-[11px] text-slate-400">Never show or apply to any job from this company again.</p>
+              <input type="text" id="fbInputCompanyPattern" class="w-full mt-1.5 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 font-mono">
+            </div>
+          </label>
+
+          <!-- Option 3: Keyword / Domain -->
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 cursor-pointer transition">
+            <input type="radio" name="fbBlockType" value="keyword" class="mt-1 text-indigo-600 focus:ring-indigo-500">
+            <div class="flex-1 space-y-1">
+              <span class="text-xs font-bold text-white block">🏷️ Block Specific Keyword / Domain</span>
+              <p class="text-[11px] text-slate-400">Block any opening where the title or description mentions this keyword.</p>
+              <input type="text" id="fbInputKeywordPattern" placeholder="e.g. Sales, Unpaid, Trainer, Drone Hardware, BPO" class="w-full mt-1.5 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 font-mono">
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Reason Quick Chips -->
+      <div class="space-y-1.5">
+        <label class="text-xs font-bold uppercase tracking-wider text-slate-300">Why Don't You Like This Role?</label>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="setFeedbackReason('Academic / University Research Position')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-[11px] text-rose-300 border border-rose-500/30 transition">🏛️ University/Academic</button>
+          <button type="button" onclick="setFeedbackReason('Wrong Domain / Tech Mismatch')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 transition">Wrong Domain</button>
+          <button type="button" onclick="setFeedbackReason('Trainer / Teaching Position')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 transition">Teaching/Trainer</button>
+          <button type="button" onclick="setFeedbackReason('Requires 3+ YOE / Too Senior')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 transition">Too Senior</button>
+          <button type="button" onclick="setFeedbackReason('Sales / Non-Engineering Role')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 transition">Sales/Marketing</button>
+          <button type="button" onclick="setFeedbackReason('Hardware Robotics / Non-Vision')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 transition">Robotics HW</button>
+          <button type="button" onclick="setFeedbackReason('Unpaid / Low Quality Opening')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 transition">Unpaid/Low Quality</button>
+        </div>
+        <input type="text" id="fbReasonText" placeholder="Enter reason (e.g. Looking strictly for Computer Vision/ML roles)..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+        <button onclick="closeAdaptiveFeedbackModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition">
+          Cancel
+        </button>
+        <button onclick="submitAdaptiveFeedback()" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white transition shadow flex items-center gap-1.5">
+          <i data-lucide="shield-alert" class="w-4 h-4"></i>
+          <span>Confirm & Block in Future Runs</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ADAPTIVE RULES MANAGER MODAL -->
+  <div id="adaptiveRulesModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="glass-card bg-[#111827] border border-slate-700 rounded-2xl sm:rounded-3xl max-w-2xl w-full p-4 sm:p-6 space-y-3 sm:space-y-4 my-auto shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      
+      <!-- Close Button -->
+      <button onclick="closeAdaptiveRulesModal()" class="absolute right-4 top-4 text-slate-400 hover:text-white p-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Header -->
+      <div class="space-y-1">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg bg-indigo-500/20 flex items-center justify-center text-indigo-400">
+            <i data-lucide="cpu" class="w-4 h-4"></i>
+          </div>
+          <h2 class="text-base sm:text-lg font-bold text-white tracking-tight">AI Hunter Learned Rules & Blocklist</h2>
+        </div>
+        <p class="text-xs text-slate-400">These exclusions are automatically enforced across both Cloud Workflows and Local Runners.</p>
+      </div>
+
+      <!-- Add New Custom Rule Bar -->
+      <div class="p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+          <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span>Manually Add New Block Rule</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <select id="manualRuleType" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
+            <option value="role">Role Pattern</option>
+            <option value="company">Company Name</option>
+            <option value="keyword">Keyword / Domain</option>
+          </select>
+          <input type="text" id="manualRulePattern" placeholder="e.g. Data Annotator, ScamCorp" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 font-mono">
+          <button onclick="addManualRule()" class="py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white transition">
+            + Add Rule
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Rules List -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span class="font-bold text-slate-300">Active Exclusion Rules (<span id="rulesListCount">0</span>)</span>
+          <span>Auto-synced with Git</span>
+        </div>
+        
+        <div id="rulesListContainer" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+          <!-- Dynamic rules cards -->
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end pt-2 border-t border-slate-800">
+        <button onclick="closeAdaptiveRulesModal()" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition">
+          Done
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RECRUITER REPLIES MODAL -->
+  <div id="recruiterRepliesModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="glass-card bg-[#111827] border border-slate-700 rounded-2xl sm:rounded-3xl max-w-2xl w-full p-4 sm:p-6 space-y-3 sm:space-y-4 my-auto shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      
+      <!-- Close Button -->
+      <button onclick="closeRecruiterRepliesModal()" class="absolute right-4 top-4 text-slate-400 hover:text-white p-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Header -->
+      <div class="space-y-1">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/20 flex items-center justify-center text-amber-400">
+            <i data-lucide="message-square-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white tracking-tight">Recruiter Replies & Conversations</h2>
+            <p class="text-xs text-slate-400">All responses received from recruiters across your job applications</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions Strip -->
+      <div class="flex items-center justify-between text-xs bg-slate-900 border border-slate-800 p-2.5 rounded-xl">
+        <span class="text-slate-300 font-medium">
+          Active Replies: <strong class="text-amber-400 font-bold" id="modalRepliesCount">0</strong>
+        </span>
+        <div class="flex items-center gap-2">
+          <button onclick="filterMainFeedToReplies()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-[11px] font-semibold transition flex items-center gap-1">
+            <i data-lucide="filter" class="w-3 h-3"></i> Filter Feed Below
+          </button>
+          <button onclick="checkEmailReplies()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-[11px] font-medium transition flex items-center gap-1">
+            <i data-lucide="refresh-cw" class="w-3 h-3 text-emerald-400"></i> Check Inbox
+          </button>
+        </div>
+      </div>
+
+      <!-- Replies List Container -->
+      <div id="repliesListContainer" class="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
+        <!-- Dynamically rendered reply cards -->
+      </div>
+
+      <!-- Footer -->
+      <div class="flex items-center justify-between pt-2 border-t border-slate-800 text-xs">
+        <span class="text-slate-500 text-[11px]">Click "Open in Gmail" to reply directly or "View Dossier" to see role JD</span>
+        <button onclick="closeRecruiterRepliesModal()" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition">
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 border border-slate-700 text-white text-xs px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMsg">Updated successfully</span>
+  </div>
+
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+    // State
+    let rawJobs = [];
+    let summaryData = {};
+    let activeFilterDate = 'ALL';
+    let onlyEmailFilter = false;
+    let hideFlagged = true;
+    let pageSize = 40;
+    let currentLimit = 40;
+    let dailyChart = null;
+    let platformChart = null;
+
+    let activeTrack = 'all';
+
+    function setTrackFilter(track) {
+      activeTrack = track;
+      const btnAll = document.getElementById('trackBtnAll');
+      const btnEng = document.getElementById('trackBtnEngineering');
+      const btnAnn = document.getElementById('trackBtnAnnotation');
+      
+      const activeClass = 'px-3.5 py-1.5 rounded-xl text-xs transition border flex items-center gap-1.5 bg-gradient-to-r from-indigo-600 to-indigo-500 text-white font-bold shadow-md shadow-indigo-500/20 border-indigo-400/40 shrink-0';
+      const inactiveClass = 'px-3.5 py-1.5 rounded-xl text-xs transition border flex items-center gap-1.5 bg-slate-900/90 text-slate-400 hover:text-white border-slate-800 hover:border-slate-700 font-medium shrink-0';
+
+      if (btnAll) btnAll.className = (track === 'all' ? activeClass : inactiveClass);
+      if (btnEng) btnEng.className = (track === 'engineering' ? activeClass : inactiveClass);
+      if (btnAnn) btnAnn.className = (track === 'annotation' ? activeClass : inactiveClass);
+
+      applyFilters();
+    }
+
+    function toggleHideFlagged() {
+      hideFlagged = !hideFlagged;
+      const btn = document.getElementById('hideFlaggedToggleBtn');
+      const label = document.getElementById('hideFlaggedText');
+      if (hideFlagged) {
+        btn.className = "flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs bg-rose-500/10 border border-rose-500/30 text-rose-300 hover:text-white transition";
+        label.innerText = "Hiding Blocked";
+      } else {
+        btn.className = "flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs bg-slate-900 border border-slate-700 text-slate-400 hover:text-white transition";
+        label.innerText = "Showing All";
+      }
+      applyFilters();
+    }
+
+    // Load Data
+    async function loadDashboardData() {
+      try {
+        const res = await fetch('/api/data');
+        const data = await res.json();
+        rawJobs = data.jobs || [];
+        summaryData = data.summary || {};
+
+        if (data.local_ip) {
+          const pUrl = `http://${data.local_ip}:${data.port || 5050}`;
+          document.getElementById('phoneUrlText').innerText = pUrl;
+        }
+
+        renderMetrics();
+        renderCharts();
+        renderDatePills();
+        applyFilters();
+      } catch (err) {
+        console.error('Failed to load data:', err);
+        document.getElementById('jobsContainer').innerHTML = `
+          <div class="glass-card rounded-2xl p-8 text-center text-rose-400 space-y-2">
+            <i data-lucide="alert-triangle" class="w-8 h-8 mx-auto text-rose-400"></i>
+            <p class="text-sm font-semibold">Unable to connect to dashboard API</p>
+            <p class="text-xs text-slate-400">Make sure dashboard_server.py is running on port 5050.</p>
+          </div>
+        `;
+        lucide.createIcons();
+      }
+    }
+
+    // Render Metrics
+    function renderMetrics() {
+      document.getElementById('metricTotalJobs').innerText = summaryData.total_jobs || rawJobs.length;
+      document.getElementById('metricTotalEmails').innerText = summaryData.total_emails_sent || 0;
+      const callbacks = summaryData.active_callbacks || 0;
+      document.getElementById('metricCallbacks').innerText = callbacks;
+      const hReplEl = document.getElementById('headerRepliesCount');
+      if (hReplEl) hReplEl.innerText = callbacks;
+      const rCountEl = document.getElementById('adaptiveRulesCount');
+      if (rCountEl) {
+        rCountEl.innerText = summaryData.adaptive_rules_count || 0;
+      }
+
+      // Update Track Counts
+      if (summaryData.track_counts) {
+        const tc = summaryData.track_counts;
+        const allEl = document.getElementById('trackCountAll');
+        const engEl = document.getElementById('trackCountEngineering');
+        const annEl = document.getElementById('trackCountAnnotation');
+        if (allEl) allEl.innerText = tc.all !== undefined ? tc.all : rawJobs.length;
+        if (engEl) engEl.innerText = tc.engineering || 0;
+        if (annEl) annEl.innerText = tc.annotation || 0;
+      } else {
+        let eng = 0, ann = 0;
+        rawJobs.forEach(j => {
+          if ((j.track || 'engineering') === 'annotation') ann++;
+          else eng++;
+        });
+        const allEl = document.getElementById('trackCountAll');
+        const engEl = document.getElementById('trackCountEngineering');
+        const annEl = document.getElementById('trackCountAnnotation');
+        if (allEl) allEl.innerText = rawJobs.length;
+        if (engEl) engEl.innerText = eng;
+        if (annEl) annEl.innerText = ann;
+      }
+
+      lucide.createIcons();
+    }
+
+    // Render Charts
+    function renderCharts() {
+      // 1. Daily Chart
+      const dateMap = summaryData.date_counts || {};
+      const dates = Object.keys(dateMap).slice(0, 18).reverse();
+      const counts = dates.map(d => dateMap[d]);
+
+      const ctxDaily = document.getElementById('dailyChart').getContext('2d');
+      if (dailyChart) dailyChart.destroy();
+
+      dailyChart = new Chart(ctxDaily, {
+        type: 'bar',
+        data: {
+          labels: dates.map(d => d.slice(5)), // MM-DD
+          datasets: [{
+            label: 'Roles Scouted',
+            data: counts,
+            backgroundColor: dates.map(d => d === activeFilterDate ? '#6366f1' : 'rgba(99, 102, 241, 0.45)'),
+            borderColor: '#6366f1',
+            borderWidth: 1,
+            borderRadius: 6,
+            hoverBackgroundColor: '#818cf8'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: (items) => `Date: ${dates[items[0].dataIndex]}`,
+                label: (item) => ` ${item.raw} roles scouted (< 5h fresh)`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: '#94a3b8', font: { size: 10 } }
+            },
+            y: {
+              grid: { color: 'rgba(255, 255, 255, 0.05)' },
+              ticks: { color: '#94a3b8', font: { size: 10 }, stepSize: 10 }
+            }
+          },
+          onClick: (e, elements) => {
+            if (elements.length > 0) {
+              const idx = elements[0].index;
+              const selectedDate = dates[idx];
+              setDateFilter(selectedDate);
+            }
+          }
+        }
+      });
+
+      // 2. Platform Chart
+      const pMap = summaryData.platform_counts || {};
+      const pLabels = Object.keys(pMap);
+      const pCounts = Object.values(pMap);
+
+      const ctxPlatform = document.getElementById('platformChart').getContext('2d');
+      if (platformChart) platformChart.destroy();
+
+      platformChart = new Chart(ctxPlatform, {
+        type: 'doughnut',
+        data: {
+          labels: pLabels,
+          datasets: [{
+            data: pCounts,
+            backgroundColor: [
+              '#3b82f6', // LinkedIn
+              '#f59e0b', // Internshala
+              '#10b981', // Direct
+              '#6366f1', // Naukri
+              '#2563eb', // Indeed
+              '#ef4444'  // Foundit
+            ],
+            borderWidth: 0,
+            hoverOffset: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#94a3b8', font: { size: 10 }, boxWidth: 10, padding: 12 }
+            }
+          },
+          cutout: '68%'
+        }
+      });
+    }
+
+    // Render Date Pills Strip
+    function renderDatePills() {
+      const container = document.getElementById('datePillsContainer');
+      const dateMap = summaryData.date_counts || {};
+      const dates = Object.keys(dateMap);
+
+      let html = `
+        <button onclick="setDateFilter('ALL')" class="px-3 py-1.5 rounded-xl font-medium shrink-0 transition ${activeFilterDate === 'ALL' ? 'bg-indigo-600 text-white font-bold shadow' : 'bg-slate-900 hover:bg-slate-800 text-slate-400 border border-slate-800'}">
+          All Days (${rawJobs.length})
+        </button>
+      `;
+
+      dates.forEach(d => {
+        const count = dateMap[d];
+        const isSelected = activeFilterDate === d;
+        // Format date string nicely (e.g. Oct 10)
+        let label = d;
+        try {
+          const parts = d.split('-');
+          if (parts.length === 3) {
+            const dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
+            label = dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+          }
+        } catch(e) {}
+
+        html += `
+          <button onclick="setDateFilter('${d}')" class="px-3 py-1.5 rounded-xl shrink-0 transition ${isSelected ? 'bg-indigo-600 text-white font-bold shadow' : 'bg-slate-900 hover:bg-slate-800 text-slate-400 border border-slate-800'}">
+            ${label} (${count})
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function setDateFilter(d) {
+      activeFilterDate = d;
+      renderDatePills();
+      if (dailyChart) {
+        dailyChart.data.datasets[0].backgroundColor = dailyChart.data.labels.map((lbl, idx) => {
+          const dateMap = summaryData.date_counts || {};
+          const dates = Object.keys(dateMap).slice(0, 18).reverse();
+          return dates[idx] === activeFilterDate ? '#6366f1' : 'rgba(99, 102, 241, 0.45)';
+        });
+        dailyChart.update();
+      }
+      applyFilters();
+    }
+
+    function toggleEmailFilter() {
+      onlyEmailFilter = !onlyEmailFilter;
+      const btn = document.getElementById('emailToggleBtn');
+      if (onlyEmailFilter) {
+        btn.classList.add('bg-emerald-500/20', 'border-emerald-500/40', 'text-emerald-300', 'font-bold');
+      } else {
+        btn.classList.remove('bg-emerald-500/20', 'border-emerald-500/40', 'text-emerald-300', 'font-bold');
+      }
+      applyFilters();
+    }
+
+    function handleSearch() {
+      const q = document.getElementById('searchInput').value.trim();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (q) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      applyFilters();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      applyFilters();
+    }
+
+    // Filter and Render Job Cards
+    function applyFilters() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const pFilter = document.getElementById('platformFilter').value;
+      const sFilter = document.getElementById('statusFilter').value;
+      const aFilterEl = document.getElementById('applyTypeFilter');
+      const aFilter = aFilterEl ? aFilterEl.value : 'ALL';
+      const sortVal = document.getElementById('sortSelect').value;
+
+      let filtered = rawJobs.filter(j => {
+        // Search query
+        if (query) {
+          const title = (j.title || '').toLowerCase();
+          const comp = (j.company || '').toLowerCase();
+          const notes = (j.notes || '').toLowerCase();
+          const p = (j.platform || '').toLowerCase();
+          if (!title.includes(query) && !comp.includes(query) && !notes.includes(query) && !p.includes(query)) {
+            return false;
+          }
+        }
+
+        // Platform filter
+        if (pFilter !== 'ALL') {
+          if (pFilter === 'Direct') {
+            if (!j.platform.includes('Direct')) return false;
+          } else if (j.platform !== pFilter) {
+            return false;
+          }
+        }
+
+        // Apply Type filter (Easy Apply vs Company Website)
+        if (aFilter !== 'ALL') {
+          const jobApplyType = j.apply_type || 'Company Website';
+          if (jobApplyType !== aFilter) return false;
+        }
+
+        // Status filter
+        if (sFilter === 'replied') {
+          if (j.status !== 'replied' && !j.recruiter_reply) return false;
+        } else if (sFilter !== 'ALL' && j.status !== sFilter) {
+          return false;
+        }
+
+        // Hide Flagged / Blocked roles if toggle is active (unless explicitly filtering for flagged)
+        if (hideFlagged && sFilter !== 'flagged' && (j.status === 'flagged' || j.is_flagged)) {
+          return false;
+        }
+
+        // Email filter
+        if (onlyEmailFilter && !j.has_email && !j.recruiter_email) {
+          return false;
+        }
+
+        // Date filter
+        if (activeFilterDate !== 'ALL' && j.date !== activeFilterDate) {
+          return false;
+        }
+
+        // Track filter (Engineering vs Data Annotation)
+        if (activeTrack !== 'all') {
+          const jTrack = j.track || 'engineering';
+          if (jTrack !== activeTrack) return false;
+        }
+
+        return true;
+      });
+
+      // Sorting
+      if (sortVal === 'newest') {
+        filtered.sort((a, b) => (b.shown_at || '').localeCompare(a.shown_at || ''));
+      } else if (sortVal === 'oldest') {
+        filtered.sort((a, b) => (a.shown_at || '').localeCompare(b.shown_at || ''));
+      } else if (sortVal === 'company') {
+        filtered.sort((a, b) => (a.company || '').localeCompare(b.company || ''));
+      }
+
+      document.getElementById('visibleJobsCount').innerText = filtered.length;
+      
+      let filterDesc = [];
+      if (activeTrack !== 'all') filterDesc.push(activeTrack === 'annotation' ? 'Track: Data Annotation & RLHF' : 'Track: Engineering');
+      if (activeFilterDate !== 'ALL') filterDesc.push(`on ${activeFilterDate}`);
+      if (pFilter !== 'ALL') filterDesc.push(`via ${pFilter}`);
+      if (sFilter !== 'ALL') filterDesc.push(`[${sFilter.toUpperCase()}]`);
+      if (onlyEmailFilter) filterDesc.push(`with recruiter email`);
+      document.getElementById('activeFilterLabel').innerText = filterDesc.length ? `(${filterDesc.join(', ')})` : '';
+
+      renderJobsList(filtered);
+    }
+
+    function renderJobsList(jobs) {
+      const container = document.getElementById('jobsContainer');
+      const loadMore = document.getElementById('loadMoreContainer');
+
+      if (!jobs.length) {
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-12 text-center text-slate-400 space-y-2">
+            <i data-lucide="search-x" class="w-10 h-10 mx-auto text-slate-500"></i>
+            <h3 class="text-sm font-semibold text-slate-300">No matching job records found</h3>
+            <p class="text-xs text-slate-500">Try adjusting your search keywords, platform, or date filters above.</p>
+          </div>
+        `;
+        loadMore.classList.add('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      const displayList = jobs.slice(0, currentLimit);
+      if (jobs.length > currentLimit) {
+        loadMore.classList.remove('hidden');
+      } else {
+        loadMore.classList.add('hidden');
+      }
+
+      let html = '';
+      displayList.forEach(j => {
+        html += generateJobCardHTML(j);
+      });
+
+      container.innerHTML = html;
+      lucide.createIcons();
+    }
+
+    function loadMoreJobs() {
+      currentLimit += pageSize;
+      applyFilters();
+    }
+
+    function getPlatformBadgeClass(p) {
+      const pl = p.toLowerCase();
+      if (pl.includes('linkedin')) return 'badge-linkedin';
+      if (pl.includes('internshala')) return 'badge-internshala';
+      if (pl.includes('naukri')) return 'badge-naukri';
+      if (pl.includes('indeed')) return 'badge-indeed';
+      if (pl.includes('foundit')) return 'badge-foundit';
+      return 'badge-direct';
+    }
+
+    function getStatusBadge(status) {
+      switch (status) {
+        case 'applied':
+          return '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">✉️ Applied</span>';
+        case 'replied':
+          return '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">🟢 Recruiter Replied!</span>';
+        case 'interview':
+          return '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">🔵 Interview Scheduled</span>';
+        case 'offer':
+          return '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/20">🟣 Offer Received</span>';
+        case 'rejected':
+          return '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-500/10 text-slate-400 border border-slate-500/20">⚪ Rejected</span>';
+        case 'flagged':
+          return '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20">🚫 Blocked</span>';
+        default:
+          return '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">🟡 Alerted in Telegram</span>';
+      }
+    }
+
+    function generateJobCardHTML(j) {
+      const pBadge = getPlatformBadgeClass(j.platform);
+      const sBadge = getStatusBadge(j.status);
+      const isEasyApply = (j.apply_type === 'Easy Apply');
+      const applyTypeBadge = isEasyApply
+        ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wide bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 flex items-center gap-1"><i data-lucide="zap" class="w-3 h-3 text-emerald-400"></i> Easy Apply</span>'
+        : '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wide bg-slate-800/80 text-slate-300 border border-slate-700/60 flex items-center gap-1"><i data-lucide="external-link" class="w-3 h-3 text-slate-400"></i> Company Website</span>';
+      const isAnnotation = (j.track === 'annotation');
+      const trackBadge = isAnnotation
+        ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wide bg-purple-500/15 text-purple-300 border border-purple-500/30 flex items-center gap-1">🏷️ Data Annotation</span>'
+        : '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wide bg-blue-500/15 text-blue-300 border border-blue-500/30 flex items-center gap-1">🧠 AI/ML Engineering</span>';
+      const shownTime = j.shown_at ? j.shown_at.replace('T', ' ').slice(0, 16) : j.date;
+      const linkedinSearchUrl = `https://www.linkedin.com/search/results/people/?keywords=${encodeActionValue(j.company + ' talent acquisition OR technical recruiter')}`;
+      const escapedId = encodeActionValue(j.id);
+      const isBlocked = (j.status === 'flagged' || j.is_flagged);
+
+      let blockedBanner = '';
+      if (isBlocked) {
+        blockedBanner = `
+          <div class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs text-rose-300 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-rose-400 shrink-0"></i>
+              <span class="truncate"><strong>AI Filter Blocked:</strong> ${escapeHtml(j.flag_reason || 'Disliked by candidate - dropped in future runs')}</span>
+            </div>
+            <button onclick="unblockJob('${escapedId}')" class="text-[10px] text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-2 py-0.5 rounded transition font-medium shrink-0">
+              Unblock
+            </button>
+          </div>
+        `;
+      }
+
+      let emailSection = '';
+      if (j.recruiter_email) {
+        emailSection = `
+          <div onclick="openEmailDossier('${escapedId}')" class="mt-2.5 p-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-2 text-xs cursor-pointer transition group/email">
+            <div class="flex items-center gap-2 text-emerald-300">
+              <div class="w-6 h-6 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
+                <i data-lucide="mail-check" class="w-3.5 h-3.5"></i>
+              </div>
+              <div>
+                <div class="font-mono font-bold">${escapeHtml(j.recruiter_email)}</div>
+                <div class="text-[10px] text-emerald-400/90 font-sans">Role Applied: <span class="text-white font-semibold">${escapeHtml(j.role_applied || j.title)}</span></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-bold text-emerald-300 bg-emerald-500/20 border border-emerald-500/30 px-2 py-0.5 rounded-md flex items-center gap-1">
+                <i data-lucide="eye" class="w-3 h-3"></i> View Sent Email & JD
+              </span>
+              <button onclick="event.stopPropagation(); copyToClipboard(decodeURIComponent('${encodeActionValue(j.recruiter_email)}'))" class="text-[11px] text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-2 py-0.5 rounded transition">Copy</button>
+            </div>
+          </div>
+        `;
+      }
+
+      let replySection = '';
+      if (j.recruiter_reply) {
+        const r = j.recruiter_reply;
+        const gmailSearchUrl = `https://mail.google.com/mail/u/0/#search/${encodeActionValue(r.from || j.recruiter_email || j.company)}`;
+        replySection = `
+          <div onclick="openEmailDossier('${escapedId}')" class="mt-2.5 p-3 rounded-xl bg-emerald-950/40 hover:bg-emerald-950/60 border border-emerald-500/40 cursor-pointer transition space-y-1.5 group/reply">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-emerald-300 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <i data-lucide="message-square-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                Recruiter Replied!
+              </span>
+              <span class="text-[10px] text-emerald-400/80 font-mono">${escapeHtml(r.date ? r.date.slice(0, 16) : 'Recently')}</span>
+            </div>
+            <div class="text-xs text-slate-200 italic line-clamp-2 pl-2 border-l-2 border-emerald-500/50">
+              "${escapeHtml(r.body_snippet || 'Recruiter sent a reply - click to view details.')}"
+            </div>
+            <div class="flex items-center justify-between text-[11px] pt-1 border-t border-emerald-500/20 text-slate-400">
+              <span class="truncate">From: <strong class="text-slate-300 font-mono">${escapeHtml(r.sender_name || r.from)}</strong></span>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-emerald-300 text-[10px] font-semibold flex items-center gap-1 group-hover/reply:underline">
+                  View Full Reply & Dossier
+                </span>
+                <a href="${gmailSearchUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-emerald-400 hover:text-emerald-300 flex items-center gap-0.5 text-[10px] bg-emerald-500/20 px-1.5 py-0.5 rounded" title="Open thread in Gmail">
+                  Gmail <i data-lucide="external-link" class="w-2.5 h-2.5"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="glass-card rounded-xl sm:rounded-2xl p-3.5 sm:p-5 transition hover:border-slate-700/80 group space-y-3 ${isBlocked ? 'border-rose-500/30 bg-rose-950/10 opacity-75 hover:opacity-100' : ''}" id="card-${escapedId}">
+          
+          <!-- Top Row: Title, Company, Status Badges -->
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${pBadge}">${escapeHtml(j.platform)}</span>
+                ${trackBadge}
+                ${applyTypeBadge}
+                ${sBadge}
+                <span class="text-[11px] text-slate-400 flex items-center gap-1">
+                  <i data-lucide="clock" class="w-3 h-3"></i> ${shownTime}
+                </span>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-white group-hover:text-indigo-300 transition tracking-tight">
+                ${escapeHtml(j.title)}
+              </h3>
+              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-300 font-medium">
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="building-2" class="w-3.5 h-3.5 text-indigo-400"></i>
+                  <span class="font-semibold">${escapeHtml(j.company)}</span>
+                </div>
+                <span class="text-slate-600">•</span>
+                <span class="flex items-center gap-1 text-[11px] text-slate-400">
+                  <i data-lucide="map-pin" class="w-3 h-3 text-rose-400"></i>
+                  <span>${escapeHtml(j.location || 'India / Remote')}</span>
+                </span>
+                <span class="text-slate-600">•</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-800/90 text-slate-300 border border-slate-700/60">
+                  ${escapeHtml(j.company_scale || '🏢 Tech Company')}
+                </span>
+              </div>
+            </div>
+
+            <!-- Quick Action Links -->
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0 pt-1.5 sm:pt-0">
+              <button onclick="openEmailDossier('${escapedId}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition flex items-center gap-1">
+                <i data-lucide="file-text" class="w-3 h-3 text-indigo-400"></i> ${j.has_email ? 'Mail & JD' : 'Role JD'}
+              </button>
+              <a href="${j.ambitionbox_reviews_url || '#'}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-semibold transition flex items-center gap-1" title="View company ratings & reviews on AmbitionBox">
+                <i data-lucide="star" class="w-3 h-3 text-amber-400"></i> AmbitionBox ★
+              </a>
+              <a href="${j.ambitionbox_interviews_url || '#'}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition flex items-center gap-1" title="Candidate interview questions and questions asked for similar roles">
+                <i data-lucide="help-circle" class="w-3 h-3 text-emerald-400"></i> Interview Qs
+              </a>
+              <a href="/resume-builder.html?jobId=${escapedId}" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition flex items-center gap-1" title="Tailor & Optimize ATS Resume for this opening">
+                <i data-lucide="sparkles" class="w-3 h-3 text-emerald-400"></i> Tailor Resume
+              </a>
+              ${j.link ? `
+                <a href="${escapeHtml(j.link)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 hover:text-white transition flex items-center gap-1">
+                  <i data-lucide="external-link" class="w-3 h-3"></i> Post
+                </a>
+              ` : ''}
+              <a href="${linkedinSearchUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 hover:text-white transition flex items-center gap-1" title="Find HR on LinkedIn">
+                <i data-lucide="user-search" class="w-3.5 h-3.5 text-indigo-400"></i> HR
+              </a>
+            </div>
+          </div>
+
+          <!-- Blocked Banner (if active) -->
+          ${blockedBanner}
+
+          <!-- Email Section (if present) -->
+          ${emailSection}
+
+          <!-- Recruiter Reply Section (if present) -->
+          ${replySection}
+
+          <!-- Tracking Row: Status Change & Notes -->
+          <div class="pt-2 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-2.5">
+            
+            <!-- Status Dropdown / Action -->
+            <div class="flex items-center justify-between sm:justify-start gap-2 text-xs">
+              <span class="text-slate-400">Status:</span>
+              <select onchange="updateJobStatus('${escapedId}', this.value)" class="bg-slate-900 border border-slate-700 text-xs rounded-lg px-2 py-1 text-slate-200 font-medium focus:outline-none focus:border-indigo-500">
+                <option value="alerted" ${j.status === 'alerted' ? 'selected' : ''}>🟡 Alerted</option>
+                <option value="applied" ${j.status === 'applied' ? 'selected' : ''}>✉️ Applied</option>
+                <option value="replied" ${j.status === 'replied' ? 'selected' : ''}>🟢 Replied!</option>
+                <option value="interview" ${j.status === 'interview' ? 'selected' : ''}>🔵 Interview</option>
+                <option value="offer" ${j.status === 'offer' ? 'selected' : ''}>🟣 Offer</option>
+                <option value="rejected" ${j.status === 'rejected' ? 'selected' : ''}>⚪ Rejected</option>
+                <option value="flagged" ${j.status === 'flagged' ? 'selected' : ''}>🚫 Blocked</option>
+              </select>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-3 pt-1 sm:pt-0">
+              <!-- Don't Like / Block Button -->
+              <button onclick="openFeedbackModal('${escapedId}')" class="text-xs text-rose-400 hover:text-rose-300 flex items-center gap-1 font-medium transition" title="Dislike role and train AI Hunter to block future matches">
+                <i data-lucide="thumbs-down" class="w-3.5 h-3.5 text-rose-400"></i>
+                <span>Don't Like</span>
+              </button>
+
+              <!-- Toggle Notes Drawer Button -->
+              <button onclick="toggleNotesDrawer('${escapedId}')" class="text-xs text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
+                <i data-lucide="edit-3" class="w-3 h-3"></i>
+                <span>${j.notes ? 'Edit Notes' : '+ Notes'}</span>
+              </button>
+            </div>
+          </div>
+
+
+          <!-- Collapsible Notes Drawer -->
+          <div id="notes-drawer-${escapedId}" class="${j.notes || j.interview_date ? '' : 'hidden'} pt-3 border-t border-slate-800/80 space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="sm:col-span-2 space-y-1">
+                <label class="text-[11px] text-slate-400 font-medium">Recruiter Reply / Follow-up Notes:</label>
+                <textarea id="note-input-${escapedId}" rows="2" placeholder="e.g. Recruiter called on Oct 10 asking for portfolio link. Sent GitHub and demo video." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">${j.notes || ''}</textarea>
+              </div>
+              <div class="space-y-1">
+                <label class="text-[11px] text-slate-400 font-medium">Interview Date:</label>
+                <input type="date" id="date-input-${escapedId}" value="${j.interview_date || ''}" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
+                <button onclick="saveJobNotes('${escapedId}')" class="w-full mt-2 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition">
+                  Save Changes
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      `;
+    }
+
+    // Interactive Status Update API
+    async function updateJobStatus(encodedId, newStatus) {
+      const id = decodeURIComponent(encodedId);
+      try {
+        const res = await fetch('/api/track', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, status: newStatus })
+        });
+        if (res.ok) {
+          const job = rawJobs.find(x => x.id === id);
+          if (job) {
+            job.status = newStatus;
+          }
+          showToast(`Status updated to ${newStatus.toUpperCase()}`);
+          applyFilters();
+          recalcCounters();
+        }
+      } catch (err) {
+        console.error('Failed to update status:', err);
+        showToast('Error saving status change');
+      }
+    }
+
+    function toggleNotesDrawer(encodedId) {
+      const drawer = document.getElementById(`notes-drawer-${encodedId}`);
+      if (drawer) {
+        drawer.classList.toggle('hidden');
+      }
+    }
+
+    async function saveJobNotes(encodedId) {
+      const id = decodeURIComponent(encodedId);
+      const notes = document.getElementById(`note-input-${encodedId}`).value;
+      const interviewDate = document.getElementById(`date-input-${encodedId}`).value;
+
+      try {
+        const res = await fetch('/api/track', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, notes, interview_date: interviewDate })
+        });
+        if (res.ok) {
+          const job = rawJobs.find(x => x.id === id);
+          if (job) {
+            job.notes = notes;
+            job.interview_date = interviewDate;
+          }
+          showToast('Notes & interview details saved successfully');
+        }
+      } catch (err) {
+        console.error('Failed to save notes:', err);
+        showToast('Error saving notes');
+      }
+    }
+
+    function recalcCounters() {
+      let callbacks = 0;
+      rawJobs.forEach(j => {
+        if (j.status === 'replied' || j.status === 'interview' || j.status === 'offer' || j.recruiter_reply) {
+          callbacks++;
+        }
+      });
+      document.getElementById('metricCallbacks').innerText = callbacks;
+      const hReplEl = document.getElementById('headerRepliesCount');
+      if (hReplEl) hReplEl.innerText = callbacks;
+    }
+
+    // Git Pull Sync
+    async function syncWithGit() {
+      const btn = document.getElementById('syncBtn');
+      btn.innerHTML = `<div class="w-3.5 h-3.5 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></div> Syncing...`;
+      try {
+        const res = await fetch('/api/sync', { method: 'POST' });
+        const data = await res.json();
+        showToast('Synced tracking history from GitHub');
+        await loadDashboardData();
+      } catch (err) {
+        showToast('Git sync failed');
+      } finally {
+        btn.innerHTML = `<i data-lucide="refresh-cw" class="w-4 h-4 text-emerald-400"></i> <span class="hidden md:inline">Pull Git</span>`;
+        lucide.createIcons();
+      }
+    }
+
+    // Email Replies Inbox Check (IMAP Read-only Scan)
+    async function checkEmailReplies() {
+      const btn = document.getElementById('checkRepliesBtn');
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = `<div class="w-3.5 h-3.5 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></div> <span>Scanning...</span>`;
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/check_replies', { method: 'POST' });
+        const data = await res.json();
+        if (data.success && data.result) {
+          const r = data.result;
+          const count = r.new_replies || 0;
+          const total = r.total_replies || 0;
+          if (count > 0) {
+            showToast(`🎉 Found ${count} new recruiter reply(ies)! Total: ${total}`);
+          } else if (total > 0) {
+            showToast(`📬 ${total} recruiter reply(ies) tracked. No new unread replies.`);
+          } else {
+            showToast('📬 Checked inbox: No replies from monitored recruiters yet.');
+          }
+          await loadDashboardData();
+        } else {
+          showToast(data.result?.message || 'Inbox check failed');
+        }
+      } catch (err) {
+        console.error('Failed to check replies:', err);
+        showToast('Error connecting to email checker');
+      } finally {
+        btn.innerHTML = originalHTML;
+        btn.disabled = false;
+        lucide.createIcons();
+      }
+    }
+
+    // Recruiter Replies Modal & Filter
+    function openRecruiterRepliesModal() {
+      const modal = document.getElementById('recruiterRepliesModal');
+      const container = document.getElementById('repliesListContainer');
+      const countEl = document.getElementById('modalRepliesCount');
+      
+      const repliedJobs = rawJobs.filter(j => j.recruiter_reply || ['replied', 'interview', 'offer'].includes(j.status));
+      countEl.innerText = repliedJobs.length;
+
+      if (!repliedJobs.length) {
+        container.innerHTML = `
+          <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 text-center space-y-2">
+            <i data-lucide="inbox" class="w-8 h-8 mx-auto text-slate-500"></i>
+            <p class="text-sm font-semibold text-slate-300">No recruiter replies detected yet</p>
+            <p class="text-xs text-slate-500">Click "Check Inbox" to scan Stephen's Gmail for any incoming replies from contacted recruiters.</p>
+            <button onclick="checkEmailReplies()" class="mt-2 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition">
+              Scan Gmail Inbox
+            </button>
+          </div>
+        `;
+      } else {
+        let html = '';
+        repliedJobs.forEach(j => {
+          const r = j.recruiter_reply || {};
+          const escapedId = encodeActionValue(j.id);
+          const pBadge = getPlatformBadgeClass(j.platform);
+          const sBadge = getStatusBadge(j.status);
+          const fromEmail = r.from || j.recruiter_email || '';
+          const senderName = r.sender_name || fromEmail;
+          const gmailUrl = `https://mail.google.com/mail/u/0/#search/${encodeActionValue(fromEmail || j.company)}`;
+          const snippet = r.body_snippet || j.notes || 'Recruiter sent a reply - open Gmail to view full details.';
+          const replyDate = r.date || j.shown_at || 'Recently';
+
+          html += `
+            <div class="p-4 rounded-2xl bg-slate-900/90 border border-emerald-500/40 space-y-3 hover:border-emerald-500 transition">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${pBadge}">${escapeHtml(j.platform)}</span>
+                    ${sBadge}
+                    <span class="text-[11px] text-slate-400">${replyDate.slice(0, 16)}</span>
+                  </div>
+                  <h3 class="text-sm font-bold text-white mt-1">${escapeHtml(j.title)}</h3>
+                  <div class="flex flex-wrap items-center gap-1.5 text-xs text-indigo-400 font-semibold mt-1">
+                    <span class="flex items-center gap-1">
+                      <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                      <span>${escapeHtml(j.company)}</span>
+                    </span>
+                    <span class="text-slate-600">•</span>
+                    <span class="text-[11px] text-slate-400 flex items-center gap-0.5 font-normal">
+                      <i data-lucide="map-pin" class="w-3 h-3 text-rose-400"></i> ${escapeHtml(j.location || 'India / Remote')}
+                    </span>
+                    <span class="text-slate-600">•</span>
+                    <span class="text-[10px] text-slate-300 font-semibold bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700/80">
+                      ${escapeHtml(j.company_scale || '🏢 Tech Company')}
+                    </span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <a href="${j.ambitionbox_interviews_url || '#'}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-semibold flex items-center gap-1 transition" title="Past interview questions for this company on AmbitionBox">
+                    <i data-lucide="help-circle" class="w-3 h-3 text-amber-400"></i> Prep Qs
+                  </a>
+                  <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1 transition shadow-sm">
+                    <i data-lucide="mail" class="w-3 h-3"></i> Open in Gmail
+                  </a>
+                  <button onclick="closeRecruiterRepliesModal(); openEmailDossier('${escapedId}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition flex items-center gap-1">
+                    <i data-lucide="file-text" class="w-3 h-3"></i> View Dossier
+                  </button>
+                </div>
+              </div>
+
+              <!-- Recruiter Message Quote Box -->
+              <div class="p-3 rounded-xl bg-slate-950/80 border border-emerald-500/30 space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] text-slate-400">
+                  <span class="flex items-center gap-1">
+                    <strong class="text-emerald-300">From:</strong>
+                    <span class="font-mono text-slate-200">${escapeHtml(senderName)} &lt;${escapeHtml(fromEmail)}&gt;</span>
+                  </span>
+                  <span class="text-[10px] text-emerald-400/80 font-mono">${escapeHtml(replyDate)}</span>
+                </div>
+                <div class="text-xs text-slate-100 font-sans italic leading-relaxed pl-2.5 border-l-2 border-emerald-400 whitespace-pre-wrap">
+                  "${escapeHtml(snippet)}"
+                </div>
+              </div>
+
+              <!-- Quick Job Card Jump -->
+              <div class="flex items-center justify-between text-[11px] pt-1 border-t border-slate-800 text-slate-400">
+                <span>Subject: <span class="text-slate-300">${escapeHtml(r.subject || j.email_subject || '')}</span></span>
+                <button onclick="closeRecruiterRepliesModal(); scrollToJobCard('${escapedId}')" class="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-0.5">
+                  Jump to card in feed <i data-lucide="arrow-down" class="w-3 h-3"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        });
+        container.innerHTML = html;
+      }
+
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeRecruiterRepliesModal() {
+      document.getElementById('recruiterRepliesModal').classList.add('hidden');
+    }
+
+    function filterMainFeedToReplies() {
+      closeRecruiterRepliesModal();
+      document.getElementById('statusFilter').value = 'replied';
+      activeFilterDate = 'ALL';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderDatePills();
+      applyFilters();
+      const el = document.getElementById('jobsContainer');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      showToast('Showing only Recruiter Replied roles');
+    }
+
+    function scrollToJobCard(encodedId) {
+      applyFilters();
+      setTimeout(() => {
+        const card = document.getElementById(`card-${encodedId}`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('ring-2', 'ring-emerald-400');
+          setTimeout(() => card.classList.remove('ring-2', 'ring-emerald-400'), 3000);
+        }
+      }, 150);
+    }
+
+    // Tailored Interview Prep Generator for Stephen (1 YOE CV/ML Engineer)
+    function generateInterviewPrepGuide(company, role, tier) {
+      const comp = escapeHtml(company || 'Target Company');
+      const rName = escapeHtml(role || 'Computer Vision / ML Engineer');
+
+      return `
+        <div class="space-y-2.5">
+          <!-- Round 1: Recruiter / HR Screening -->
+          <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-indigo-400 text-[11px] flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span> Round 1: Recruiter Screening & Profile Fit (20-30 min)
+              </span>
+              <span class="text-[10px] text-slate-500 font-medium">HR / Talent Acquisition</span>
+            </div>
+            <p class="text-[11px] text-slate-300">
+              • <strong>Your 1 YOE Pitch:</strong> Highlight Geosavvy ML work building end-to-end deep learning pipelines (satellite & drone imagery segmentation, tile slicing with zero edge loss, OpenCV preprocessing).
+            </p>
+            <p class="text-[11px] text-slate-400">
+              • <strong>Key Checks:</strong> Notice period (Immediate / 15-30 days), current/expected CTC, why ${comp}, and flexibility with work mode / relocation.
+            </p>
+          </div>
+
+          <!-- Round 2: Technical Deep Dive & CV Fundamentals -->
+          <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-emerald-400 text-[11px] flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Round 2: Technical Deep-Dive & Computer Vision Coding (45-60 min)
+              </span>
+              <span class="text-[10px] text-slate-500 font-medium">Senior ML Engineer / CV Lead</span>
+            </div>
+            <p class="text-[11px] text-slate-300">
+              • <strong>Segmentation & Detection Metrics:</strong> Be ready to explain & calculate IoU (Intersection over Union), mean IoU, Dice Loss, and how you tackle severe class imbalance (Focal Loss / weighted BCE).
+            </p>
+            <p class="text-[11px] text-slate-300">
+              • <strong>OpenCV Practicalities:</strong> Image contours, morphology (dilation, erosion, opening/closing), color spaces (HSV for color masking vs RGB), and coordinate transforms.
+            </p>
+            <p class="text-[11px] text-slate-400">
+              • <strong>PyTorch Architecture:</strong> Custom Dataset & DataLoader with multi-worker prefetching, Albumentations augmentations, mixed precision (torch.cuda.amp), and ONNX runtime export.
+            </p>
+          </div>
+
+          <!-- Round 3: Live Problem Solving & Inference Architecture -->
+          <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-amber-400 text-[11px] flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Round 3: Real-Time Pipeline Design & Practical Take-Home
+              </span>
+              <span class="text-[10px] text-slate-500 font-medium">Lead ML Architect</span>
+            </div>
+            <p class="text-[11px] text-slate-300">
+              • <strong>Inference Throughput:</strong> How to process high-resolution video streams or gigapixel orthomosaics efficiently at ${comp} (tile batching, asynchronous queues, model quantization via INT8/FP16).
+            </p>
+            <p class="text-[11px] text-slate-400">
+              • <strong>Edge Cases & Noise:</strong> Addressing sensor blur, varying lighting conditions, domain shift across geographic regions, and noisy ground-truth annotations.
+            </p>
+          </div>
+
+          <!-- Round 4: Cultural Fit & Managerial -->
+          <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-purple-400 text-[11px] flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span> Round 4: Engineering Manager & Cross-Functional Alignment
+              </span>
+              <span class="text-[10px] text-slate-500 font-medium">Engineering Manager / VP of AI</span>
+            </div>
+            <p class="text-[11px] text-slate-300">
+              • <strong>Candidate Strengths:</strong> Fast learning curve, autonomous ownership of production datasets, proactive communication, and passion for production-grade CV.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Email & Application Dossier Modal
+    let currentDossierJobId = null;
+
+    function openEmailDossier(encodedId) {
+      const id = decodeURIComponent(encodedId);
+      const job = rawJobs.find(x => x.id === id);
+      if (!job) return;
+
+      currentDossierJobId = job.id;
+
+      // Platform Badge
+      const pBadge = getPlatformBadgeClass(job.platform);
+      const pEl = document.getElementById('modalPlatformBadge');
+      pEl.className = `px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${pBadge}`;
+      pEl.innerText = job.platform;
+
+      // Apply Type Badge
+      const isEasyApply = (job.apply_type === 'Easy Apply');
+      const applyTypeEl = document.getElementById('modalApplyTypeBadge');
+      if (applyTypeEl) {
+        if (isEasyApply) {
+          applyTypeEl.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wide bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1';
+          applyTypeEl.innerHTML = '<i data-lucide="zap" class="w-3 h-3 text-emerald-400"></i> Easy Apply (In-App)';
+        } else {
+          applyTypeEl.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wide bg-slate-800/80 text-slate-300 border border-slate-700/60 flex items-center gap-1';
+          applyTypeEl.innerHTML = '<i data-lucide="external-link" class="w-3 h-3 text-slate-400"></i> Company Website';
+        }
+      }
+
+      document.getElementById('modalStatusBadge').innerHTML = getStatusBadge(job.status);
+      document.getElementById('modalTimeBadge').innerText = job.shown_at ? job.shown_at.replace('T', ' ').slice(0, 16) : job.date;
+
+      // Role & Company
+      document.getElementById('modalRoleTitle').innerText = job.role_applied || job.title;
+      document.getElementById('modalCompanyName').innerText = job.company;
+
+      // Company Intelligence & AmbitionBox Rating & Interview Prep
+      document.getElementById('modalLocationText').innerText = job.location || 'India / Remote';
+      document.getElementById('modalScaleBadge').innerText = job.company_scale || '🏢 Tech Company';
+      
+      const ambLink = document.getElementById('modalAmbitionboxLink');
+      ambLink.href = job.ambitionbox_reviews_url || '#';
+      ambLink.title = 'View company ratings & reviews on AmbitionBox';
+      const ambText = document.getElementById('modalAmbitionboxText');
+      if (ambText) {
+        ambText.innerText = 'AmbitionBox Rating ★';
+      }
+
+      document.getElementById('modalInterviewQsLink').href = job.ambitionbox_interviews_url || '#';
+
+      const glassLink = document.getElementById('modalGlassdoorLink');
+      if (glassLink) {
+        glassLink.href = job.glassdoor_url || `https://www.google.com/search?q=${encodeActionValue((job.company || '') + ' Glassdoor reviews rating')}`;
+      }
+
+      document.getElementById('modalGoogleInterviewLink').href = job.google_interview_prep_url || '#';
+      document.getElementById('modalInterviewPrepDetails').innerHTML = generateInterviewPrepGuide(job.company, job.role_applied || job.title, job.company_tier);
+
+      // Recruiter Email Card
+      const emailBox = document.getElementById('modalEmailBox');
+      if (job.recruiter_email) {
+        emailBox.classList.remove('hidden');
+        document.getElementById('modalEmailAddress').innerText = job.recruiter_email;
+        document.getElementById('modalSubject').innerText = job.email_subject || `Application: ${job.role_applied || job.title} - Stephen Paul R (1 YOE | CV, ML & GenAI)`;
+      } else {
+        emailBox.classList.add('hidden');
+      }
+
+      // Incoming Recruiter Reply Details
+      const replyContainer = document.getElementById('modalReplyContainer');
+      if (job.recruiter_reply) {
+        replyContainer.classList.remove('hidden');
+        const r = job.recruiter_reply;
+        document.getElementById('modalReplySender').innerText = `${r.sender_name || ''} <${r.from}>`;
+        document.getElementById('modalReplyDate').innerText = r.date || 'Recently';
+        document.getElementById('modalReplySnippet').innerText = r.body_snippet || '(Recruiter sent a reply - open Gmail to view full email)';
+        document.getElementById('modalReplyGmailLink').href = `https://mail.google.com/mail/u/0/#search/${encodeActionValue(r.from || job.recruiter_email || job.company)}`;
+      } else {
+        replyContainer.classList.add('hidden');
+      }
+
+      // Job Description & Requirements
+      document.getElementById('modalJobDescription').innerText = job.description || 'No detailed requirements snippet recorded for this opening.';
+      document.getElementById('modalExternalLink').href = job.link || '#';
+
+      // Pitch
+      const pitchContainer = document.getElementById('modalPitchContainer');
+      if (job.pitch) {
+        pitchContainer.classList.remove('hidden');
+        document.getElementById('modalPitchText').innerText = job.pitch;
+      } else {
+        pitchContainer.classList.add('hidden');
+      }
+
+      // Recruiter Reply Logger inputs
+      document.getElementById('modalStatusSelect').value = job.status || 'alerted';
+      document.getElementById('modalNotesInput').value = job.notes || '';
+      document.getElementById('modalInterviewDate').value = job.interview_date || '';
+
+      const searchRecruiterUrl = `https://www.linkedin.com/search/results/people/?keywords=${encodeActionValue(job.company + ' talent acquisition OR recruiter')}`;
+      document.getElementById('modalLinkedinSearch').href = searchRecruiterUrl;
+
+      const tailorBtn = document.getElementById('modalTailorResumeBtn');
+      if (tailorBtn) {
+        tailorBtn.href = `/resume-builder.html?jobId=${encodeActionValue(job.id)}`;
+      }
+
+      // Show modal
+      document.getElementById('emailDossierModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeEmailDossier() {
+      document.getElementById('emailDossierModal').classList.add('hidden');
+      currentDossierJobId = null;
+    }
+
+    function copyModalEmail() {
+      const email = document.getElementById('modalEmailAddress').innerText;
+      copyToClipboard(email);
+    }
+
+    async function saveModalChanges() {
+      if (!currentDossierJobId) return;
+      const status = document.getElementById('modalStatusSelect').value;
+      const notes = document.getElementById('modalNotesInput').value;
+      const interviewDate = document.getElementById('modalInterviewDate').value;
+
+      try {
+        const res = await fetch('/api/track', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: currentDossierJobId,
+            status: status,
+            notes: notes,
+            interview_date: interviewDate
+          })
+        });
+
+        if (res.ok) {
+          const job = rawJobs.find(x => x.id === currentDossierJobId);
+          if (job) {
+            job.status = status;
+            job.notes = notes;
+            job.interview_date = interviewDate;
+          }
+          showToast('Updated recruiter reply & tracking status!');
+          applyFilters();
+          recalcCounters();
+          closeEmailDossier();
+        }
+      } catch (err) {
+        console.error('Failed to save modal changes:', err);
+        showToast('Error saving changes');
+      }
+    }
+
+    // Adaptive Feedback & Rules Manager
+    let currentFeedbackJobId = null;
+
+    function openFeedbackModal(encodedId) {
+      if (!encodedId) return;
+      const id = decodeURIComponent(encodedId);
+      const job = rawJobs.find(x => x.id === id);
+      if (!job) return;
+
+      currentFeedbackJobId = job.id;
+      document.getElementById('fbModalJobTitle').innerText = job.title;
+      document.getElementById('fbModalJobCompany').innerText = job.company;
+      document.getElementById('fbInputRolePattern').value = job.title;
+      document.getElementById('fbInputCompanyPattern').value = job.company;
+      document.getElementById('fbInputKeywordPattern').value = '';
+      document.getElementById('fbReasonText').value = 'Wrong domain / not relevant to Computer Vision/ML';
+
+      const radios = document.getElementsByName('fbBlockType');
+      for (let r of radios) {
+        if (r.value === 'role') r.checked = true;
+      }
+
+      document.getElementById('adaptiveFeedbackModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeAdaptiveFeedbackModal() {
+      document.getElementById('adaptiveFeedbackModal').classList.add('hidden');
+      currentFeedbackJobId = null;
+    }
+
+    function setFeedbackReason(reason) {
+      document.getElementById('fbReasonText').value = reason;
+    }
+
+    async function submitAdaptiveFeedback() {
+      if (!currentFeedbackJobId) return;
+      const job = rawJobs.find(x => x.id === currentFeedbackJobId);
+      if (!job) return;
+
+      let selectedType = 'role';
+      const radios = document.getElementsByName('fbBlockType');
+      for (let r of radios) {
+        if (r.checked) {
+          selectedType = r.value;
+          break;
+        }
+      }
+
+      let pattern = '';
+      if (selectedType === 'role') {
+        pattern = document.getElementById('fbInputRolePattern').value.trim();
+      } else if (selectedType === 'company') {
+        pattern = document.getElementById('fbInputCompanyPattern').value.trim();
+      } else {
+        pattern = document.getElementById('fbInputKeywordPattern').value.trim();
+      }
+
+      if (!pattern) {
+        showToast('Please specify a pattern to block');
+        return;
+      }
+
+      const reason = document.getElementById('fbReasonText').value.trim() || 'Disliked by candidate';
+
+      try {
+        const res = await fetch('/api/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: job.id,
+            type: selectedType,
+            pattern: pattern,
+            reason: reason,
+            title: job.title,
+            company: job.company
+          })
+        });
+
+        if (res.ok) {
+          job.status = 'flagged';
+          job.is_flagged = true;
+          job.flag_reason = `${reason} (Blocked ${selectedType}: ${pattern})`;
+          job.flag_rule_type = selectedType;
+
+          showToast(`⚡ Blocked '${pattern}'! Hunter will drop this in future runs.`);
+          closeAdaptiveFeedbackModal();
+          closeEmailDossier();
+          await loadDashboardData();
+        } else {
+          showToast('Failed to save adaptive rule');
+        }
+      } catch (err) {
+        console.error('Feedback error:', err);
+        showToast('Error saving feedback');
+      }
+    }
+
+    async function unblockJob(encodedId) {
+      const id = decodeURIComponent(encodedId);
+      const job = rawJobs.find(x => x.id === id);
+      if (!job) return;
+
+      try {
+        await fetch('/api/feedback/delete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pattern: job.company, type: 'company' })
+        });
+        await fetch('/api/feedback/delete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pattern: job.title, type: 'role' })
+        });
+
+        await updateJobStatus(encodedId, 'alerted');
+        job.is_flagged = false;
+        job.flag_reason = '';
+        showToast(`Unblocked ${job.title}`);
+        await loadDashboardData();
+      } catch (err) {
+        showToast('Error unblocking');
+      }
+    }
+
+    // Rules Manager
+    async function openAdaptiveRulesModal() {
+      document.getElementById('adaptiveRulesModal').classList.remove('hidden');
+      await refreshRulesList();
+      lucide.createIcons();
+    }
+
+    function closeAdaptiveRulesModal() {
+      document.getElementById('adaptiveRulesModal').classList.add('hidden');
+    }
+
+    async function refreshRulesList() {
+      const container = document.getElementById('rulesListContainer');
+      container.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">Loading active exclusion rules...</div>`;
+
+      try {
+        const res = await fetch('/api/feedback');
+        const data = await res.json();
+        const af = data.adaptive_feedback || {};
+        const rules = af.rules || [];
+        const blockedComps = af.blocked_companies || [];
+        const blockedTitles = af.blocked_titles || [];
+        const blockedKeys = af.blocked_keywords || [];
+
+        const allItems = [];
+        rules.forEach(r => {
+          allItems.push({
+            id: r.id,
+            type: r.type,
+            pattern: r.pattern,
+            reason: r.reason,
+            date: r.created_at ? r.created_at.slice(0, 10) : ''
+          });
+        });
+
+        blockedComps.forEach(c => {
+          if (!allItems.some(x => x.type === 'company' && x.pattern.toLowerCase() === c.toLowerCase())) {
+            allItems.push({ id: '', type: 'company', pattern: c, reason: 'Company blocklist', date: '' });
+          }
+        });
+        blockedTitles.forEach(t => {
+          if (!allItems.some(x => x.type === 'role' && x.pattern.toLowerCase() === t.toLowerCase())) {
+            allItems.push({ id: '', type: 'role', pattern: t, reason: 'Title pattern blocklist', date: '' });
+          }
+        });
+        blockedKeys.forEach(k => {
+          if (!allItems.some(x => x.type === 'keyword' && x.pattern.toLowerCase() === k.toLowerCase())) {
+            allItems.push({ id: '', type: 'keyword', pattern: k, reason: 'Keyword blocklist', date: '' });
+          }
+        });
+
+        document.getElementById('rulesListCount').innerText = allItems.length;
+        const rCountEl = document.getElementById('adaptiveRulesCount');
+        if (rCountEl) rCountEl.innerText = allItems.length;
+
+        if (!allItems.length) {
+          container.innerHTML = `
+            <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center space-y-2">
+              <i data-lucide="shield-check" class="w-8 h-8 mx-auto text-emerald-400"></i>
+              <p class="text-xs text-slate-300 font-semibold">No rules active yet</p>
+              <p class="text-[11px] text-slate-500">Click "Don't Like / Block" on any card or add a custom keyword above to train the AI Hunter.</p>
+            </div>
+          `;
+          lucide.createIcons();
+          return;
+        }
+
+        let html = '';
+        allItems.forEach(item => {
+          const typeBadge = item.type === 'company' ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' :
+                           item.type === 'role' ? 'bg-rose-500/20 text-rose-300 border-rose-500/30' :
+                           'bg-indigo-500/20 text-indigo-300 border-indigo-500/30';
+          const typeLabel = item.type === 'company' ? '🏢 COMPANY' :
+                           item.type === 'role' ? '🚫 ROLE' : '🏷️ KEYWORD';
+
+          html += `
+            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-3 text-xs">
+              <div class="space-y-0.5 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-[9px] font-bold border ${typeBadge}">${typeLabel}</span>
+                  <span class="font-bold text-white font-mono truncate">${escapeHtml(item.pattern)}</span>
+                </div>
+                <div class="text-[11px] text-slate-400 truncate">
+                  <span>${escapeHtml(item.reason || 'Blocked')}</span>
+                  ${item.date ? `<span class="text-slate-600 ml-1">• ${item.date}</span>` : ''}
+                </div>
+              </div>
+              <button onclick="deleteAdaptiveRule('${encodeActionValue(item.id || '')}', '${encodeActionValue(item.pattern)}', '${item.type}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-900/40 text-slate-300 hover:text-rose-300 border border-slate-700 hover:border-rose-500/40 text-xs font-semibold transition shrink-0">
+                Unblock
+              </button>
+            </div>
+          `;
+        });
+
+        container.innerHTML = html;
+        lucide.createIcons();
+      } catch (err) {
+        container.innerHTML = `<div class="p-4 text-center text-xs text-rose-400">Error loading rules</div>`;
+      }
+    }
+
+    async function deleteAdaptiveRule(encodedId, encodedPattern, type) {
+      const id = decodeURIComponent(encodedId);
+      const pattern = decodeURIComponent(encodedPattern);
+      try {
+        const res = await fetch('/api/feedback/delete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, pattern, type })
+        });
+        if (res.ok) {
+          showToast(`Unblocked rule: ${pattern}`);
+          await refreshRulesList();
+          await loadDashboardData();
+        }
+      } catch (err) {
+        showToast('Error removing rule');
+      }
+    }
+
+    async function addManualRule() {
+      const type = document.getElementById('manualRuleType').value;
+      const pattern = document.getElementById('manualRulePattern').value.trim();
+      if (!pattern) {
+        showToast('Please type a pattern or keyword to block');
+        return;
+      }
+      try {
+        const res = await fetch('/api/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type,
+            pattern,
+            reason: `Manually blocked ${type}`
+          })
+        });
+        if (res.ok) {
+          document.getElementById('manualRulePattern').value = '';
+          showToast(`Rule added: ${pattern}`);
+          await refreshRulesList();
+          await loadDashboardData();
+        }
+      } catch (err) {
+        showToast('Error adding rule');
+      }
+    }
+
+    function encodeActionValue(value) { return encodeURIComponent(value).replace(/'/g, '%27'); }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // Utilities
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text);
+      showToast(`Copied: ${text}`);
+    }
+
+    function copyPhoneUrl() {
+      const text = document.getElementById('phoneUrlText').innerText;
+      navigator.clipboard.writeText(text);
+      showToast('Copied phone URL to clipboard');
+    }
+
+    function openMobileModal() {
+      document.getElementById('mobileModal').classList.remove('hidden');
+    }
+
+    function closeMobileModal() {
+      document.getElementById('mobileModal').classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').innerText = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+
+    // Initialize on page load and start live background polling
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDashboardData();
+
+      // Auto-poll every 30 seconds for live updates when new Telegram cards appear
+      setInterval(async () => {
+        try {
+          const res = await fetch('/api/data');
+          if (!res.ok) return;
+          const data = await res.json();
+          const incomingJobs = data.jobs || [];
+
+          // If new cards arrived from Telegram, update UI live
+          if (JSON.stringify(incomingJobs) !== JSON.stringify(rawJobs)) {
+            const diff = incomingJobs.length - rawJobs.length;
+            rawJobs = incomingJobs;
+            summaryData = data.summary || {};
+            renderMetrics();
+            renderCharts();
+            renderDatePills();
+            applyFilters();
+            if (diff > 0) showToast(`⚡ ${diff} new job card(s) synced`);
+          }
+        } catch (err) {
+          // Silent background fail
+        }
+      }, 30000);
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,68 @@
+name: Daily AI & CV Job Hunter (India)
+
+on:
+  workflow_dispatch: # Triggered on time via cron-job.org or manually from GitHub UI
+    inputs:
+      track:
+        description: 'Job track to hunt (all, engineering, or annotation)'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - engineering
+          - annotation
+
+permissions:
+  contents: read
+
+concurrency:
+  group: job-hunter-daily_jobs
+  cancel-in-progress: false
+
+jobs:
+  hunt-and-alert:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run Job Hunter
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_ANNOTATION_BOT_TOKEN: ${{ secrets.TELEGRAM_ANNOTATION_BOT_TOKEN }}
+          TELEGRAM_ANNOTATION_CHAT_ID: ${{ secrets.TELEGRAM_ANNOTATION_CHAT_ID }}
+          GEMINI_MODEL: "gemini-3.8-flash"
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NVIDIA_MODEL: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+          RESUME_TEXT: ${{ secrets.RESUME_TEXT }}
+          CANDIDATE_NAME: ${{ secrets.CANDIDATE_NAME }}
+          LOOKBACK_SECONDS: "14400"
+          ENABLE_LOCAL_SCRAPERS: "false"
+          ENABLE_ATS_SCRAPER: "true"
+          ATS_LOOKBACK_HOURS: "72"
+          ATS_ALLOW_GLOBAL_REMOTE: "true"
+          ATS_INCLUDE_UNDATED: "false"
+          LOCAL_ONLY_SCRAPERS: "false"
+          HUNT_TRACK: ${{ github.event.inputs.track || 'all' }}
+        run: |
+          python hunter.py

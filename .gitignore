@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.env
+*.log
+.dashboard_auth.json
+*.sqlite3
+*.sqlite3-*
+history-backup*.json
+resume_data_local.py
+applied_history.json
+*.pdf
+

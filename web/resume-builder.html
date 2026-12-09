@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <script src="/auth.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Stephen's AI Job Hunter • ATS Resume Studio & Optimizer</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            },
+            dark: {
+              950: '#030712',
+              900: '#0B0F19',
+              800: '#111827',
+              700: '#1F2937',
+              600: '#374151'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom scrollbars & smooth interactions */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0f19; }
+    ::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+    
+    .glass-card {
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    /* ATS Highlight badge styles */
+    .ats-highlight {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.25rem;
+      font-weight: 600;
+      display: inline-block;
+      margin: 0 0.1rem;
+    }
+    
+    /* Live Document Highlight Toggle */
+    .doc-highlight-active .keyword-hit {
+      background-color: #fef08a !important;
+      color: #854d0e !important;
+      border-bottom: 2px solid #ca8a04 !important;
+      padding: 0 2px;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+
+    /* Print and PDF styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print, header, aside, .floating-actions, .edit-ctrl {
+        display: none !important;
+      }
+      #resumeDocContainer {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+    }
+
+    /* Inline editable hover cues */
+    [contenteditable="true"]:hover {
+      outline: 1px dashed rgba(99, 102, 241, 0.4);
+      border-radius: 2px;
+    }
+    [contenteditable="true"]:focus {
+      outline: 2px solid #6366f1;
+      background-color: rgba(99, 102, 241, 0.05);
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body class="bg-[#030712] text-slate-100 font-sans min-h-screen antialiased flex flex-col selection:bg-brand-500 selection:text-white">
+
+  <!-- TOP APP BAR -->
+  <header class="sticky top-0 z-40 bg-[#0B0F19]/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      
+      <!-- Left: Back & Title -->
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <a href="/" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/60 transition flex items-center gap-1.5 text-xs font-semibold shrink-0" title="Return to Job Analytics Dashboard">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Dashboard</span>
+        </a>
+        
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold text-white tracking-tight truncate flex items-center gap-1.5">
+              <span class="text-indigo-400">⚡ ATS Resume Studio</span>
+            </h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+              Live Optimizer
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 truncate hidden sm:block">Tailor, edit, & export fact-based resumes for 1 YOE roles</p>
+        </div>
+      </div>
+
+      <!-- Center: Job Selector Dropdown -->
+      <div class="hidden lg:flex items-center gap-2 max-w-sm w-full">
+        <div class="relative w-full">
+          <select id="headerJobSelector" onchange="onJobSelected(this.value)" class="w-full bg-slate-900/90 border border-slate-700/80 text-xs text-slate-200 rounded-xl px-3 py-1.5 pl-8 focus:outline-none focus:border-indigo-500 appearance-none font-medium truncate cursor-pointer">
+            <option value="">🎯 Select Scanned Job to Tailor...</option>
+            <option value="custom">✏️ Custom Job (Manual Paste JD)</option>
+          </select>
+          <i data-lucide="crosshair" class="w-3.5 h-3.5 text-indigo-400 absolute left-2.5 top-2.5 pointer-events-none"></i>
+        </div>
+      </div>
+
+      <!-- Right: ATS Gauge, Toggle Highlight, Save & Download -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- ATS Score Pill -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold shadow-inner">
+          <span class="text-[10px] text-slate-400 uppercase tracking-wider hidden sm:inline">Keyword coverage:</span>
+          <div id="headerAtsBadge" class="flex items-center gap-1 text-emerald-400 font-extrabold text-sm font-mono">
+            <span id="headerAtsScore">—</span>%
+          </div>
+        </div>
+
+        <!-- Toggle Highlight Button -->
+        <button id="toggleHighlightBtn" onclick="toggleKeywordHighlights()" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs font-semibold transition flex items-center gap-1.5" title="Toggle ATS keyword visual highlighting on resume">
+          <i data-lucide="highlighter" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span class="hidden md:inline" id="highlightToggleText">Highlights ON</span>
+        </button>
+
+        <!-- Save Draft Button -->
+        <button id="saveDraftBtn" onclick="saveTailoredResume()" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 text-xs font-semibold transition flex items-center gap-1.5" title="Save tailored resume state to cloud">
+          <i data-lucide="save" class="w-3.5 h-3.5 text-indigo-400"></i>
+          <span class="hidden sm:inline">Save</span>
+        </button>
+
+        <!-- Download ATS PDF Button -->
+        <button id="downloadPdfBtn" onclick="downloadResumePDF()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-xs font-bold transition shadow-lg shadow-emerald-600/20 flex items-center gap-1.5 active:scale-95">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Download PDF</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    
+    <!-- ========================================== -->
+    <!-- LEFT PANEL: CONTROLS & AI REWRITER STUDIO (5 cols) -->
+    <!-- ========================================== -->
+    <aside class="lg:col-span-5 space-y-4 no-print order-2 lg:order-1">
+      
+      <!-- MOBILE JOB SELECTOR (Visible on small screens) -->
+      <div class="block lg:hidden glass-card rounded-2xl p-3.5">
+        <label class="block text-xs font-bold text-slate-300 mb-1.5">Target Job Opening:</label>
+        <select id="mobileJobSelector" onchange="onJobSelected(this.value)" class="w-full bg-slate-900 border border-slate-700 text-xs text-slate-200 rounded-xl px-3 py-2 font-medium">
+          <option value="">🎯 Select Scanned Job to Tailor...</option>
+          <option value="custom">✏️ Custom Job (Manual Paste JD)</option>
+        </select>
+      </div>
+
+      <!-- CARD 1: TARGET ROLE & ATS KEYWORD MATCHES -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+        
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+              <i data-lucide="target" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-white">Target Job & ATS Keywords</h2>
+              <p class="text-[10px] text-slate-400">Keywords matched vs missing from JD</p>
+            </div>
+          </div>
+          <button onclick="scanAtsKeywords()" class="px-2.5 py-1 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition flex items-center gap-1" title="Re-scan job description for ATS keywords">
+            <i data-lucide="refresh-cw" class="w-3 h-3 text-indigo-400"></i> Scan
+          </button>
+        </div>
+
+        <!-- Role & Company Inputs -->
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Target Title</label>
+            <input type="text" id="targetJobTitleInput" placeholder="e.g. Computer Vision Engineer" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-indigo-500 font-medium">
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Company</label>
+            <input type="text" id="targetCompanyInput" placeholder="e.g. Mapbox" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-indigo-500 font-medium">
+          </div>
+        </div>
+
+        <!-- Collapsible Job Description Area -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-[10px] uppercase font-bold text-slate-400">Job Description (JD)</label>
+            <button onclick="toggleJdCollapse()" id="jdToggleBtn" class="text-[10px] text-indigo-400 hover:text-indigo-300 font-medium">
+              Collapse JD
+            </button>
+          </div>
+          <div id="jdContainer">
+            <textarea id="targetJobDescInput" rows="3" placeholder="Paste target Job Description here to extract keywords..." class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl p-2.5 text-xs text-slate-300 focus:outline-none focus:border-indigo-500 leading-relaxed font-sans resize-y"></textarea>
+          </div>
+        </div>
+
+        <!-- Missing Keywords (High Impact / Tap to add) -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-amber-400 font-bold flex items-center gap-1">
+              <i data-lucide="alert-circle" class="w-3 h-3 text-amber-400"></i>
+              Missing High-Impact Keywords (<span id="missingKeywordsCount">0</span>)
+            </span>
+            <span class="text-[10px] text-slate-400">Tap to add into rewriter</span>
+          </div>
+          <div id="missingKeywordsPool" class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto p-2 rounded-xl bg-slate-950/60 border border-slate-800">
+            <!-- Chips populated dynamically -->
+            <span class="text-[11px] text-slate-500 italic">No missing keywords found yet. Enter JD above and click Scan.</span>
+          </div>
+        </div>
+
+        <!-- Matched Keywords (Already in Resume) -->
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-emerald-400 font-bold flex items-center gap-1">
+              <i data-lucide="check-circle" class="w-3 h-3 text-emerald-400"></i>
+              Matched in Stephen's Resume (<span id="matchedKeywordsCount">0</span>)
+            </span>
+          </div>
+          <div id="matchedKeywordsPool" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-2 rounded-xl bg-slate-950/60 border border-slate-800">
+            <!-- Chips populated dynamically -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CARD 2: AI PARAGRAPH & BULLET REWRITER (USER'S EXPLICIT REQUIREMENT) -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4 border-indigo-500/30">
+        
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
+                AI Paragraph & Bullet Rewriter
+              </h2>
+              <p class="text-[10px] text-slate-400">Checks existing claims and identifies skills needing evidence</p>
+            </div>
+          </div>
+          <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+            LLM Powered
+          </span>
+        </div>
+
+        <!-- Section / Bullet Selector -->
+        <div>
+          <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Target Section / Bullet to Optimize</label>
+          <select id="sectionTargetSelector" onchange="onTargetBulletSelected(this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500 font-medium">
+            <optgroup label="Professional Summary">
+              <option value="summary">Summary: Core Profile & ML Background</option>
+            </optgroup>
+            <optgroup label="Geosavvy (GeoAI Engineer)">
+              <option value="exp_geosavvy_0">Bullet 1: Geospatial Raster/Vector processing (GDAL/GeoPandas)</option>
+              <option value="exp_geosavvy_1">Bullet 2: 15% Model accuracy improvement via hyperparameter tuning</option>
+              <option value="exp_geosavvy_2">Bullet 3: Automated ETL workflows cutting manual time 40%</option>
+              <option value="exp_geosavvy_3">Bullet 4: Cross-functional stakeholder visualization</option>
+            </optgroup>
+            <optgroup label="AI Crop Advisory RAG Project">
+              <option value="proj_rag_0">Bullet 1: End-to-end RAG system over 460-page doc with Chainlit</option>
+              <option value="proj_rag_1">Bullet 2: Chunking pipeline parsing 63 crop categories into 2,118 chunks</option>
+              <option value="proj_rag_2">Bullet 3: Vector search with ChromaDB & NVIDIA NIM Llama 3.1 70B</option>
+            </optgroup>
+            <optgroup label="Cadastral Digitization Project">
+              <option value="proj_cadastral_0">Bullet 1: Flask inference service for GeoTIFF parcel boundary segmentation</option>
+              <option value="proj_cadastral_1">Bullet 2: Post-processing masks to clean vector polygons (GeoJSON/Shapefile)</option>
+              <option value="proj_cadastral_2">Bullet 3: Spatial database integration (PostGIS, QGIS)</option>
+            </optgroup>
+            <optgroup label="Sign Language & AutoCAD">
+              <option value="proj_sign_0">Sign Language: Flutter app with MediaPipe & Random Forest</option>
+              <option value="proj_autocad_0">AutoCAD Automation: PyQt5 & pyautocad COM suite</option>
+            </optgroup>
+            <optgroup label="Custom Addition">
+              <option value="custom_new">+ Add New Bullet Point to Resume</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- Original / Current Text Display -->
+        <div>
+          <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Current Text in Resume</label>
+          <div id="originalBulletText" class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 leading-relaxed font-sans max-h-24 overflow-y-auto italic">
+            Select a bullet above to preview and tailor.
+          </div>
+        </div>
+
+        <!-- Target Keywords to Incorporate -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-[10px] uppercase font-bold text-slate-400">Target Keywords to Incorporate</label>
+            <span class="text-[10px] text-slate-500">Tap missing chips or type below</span>
+          </div>
+          <div id="selectedKeywordsChips" class="flex flex-wrap gap-1 mb-1.5 min-h-[28px] p-1.5 rounded-xl bg-slate-950/80 border border-slate-800">
+            <!-- Selected keyword tags -->
+          </div>
+          <div class="flex gap-1.5">
+            <input type="text" id="manualKeywordInput" placeholder="Type keyword (e.g. Docker) & press Enter" onkeydown="if(event.key==='Enter'){addManualKeyword(); event.preventDefault();}" class="flex-1 bg-slate-900 border border-slate-700/80 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-indigo-500">
+            <button onclick="addManualKeyword()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700">Add</button>
+          </div>
+        </div>
+
+        <!-- Action: Generate Rewrite -->
+        <button id="generateRewriteBtn" onclick="generateAiRewrite()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-xs shadow-lg shadow-indigo-600/25 transition active:scale-[0.98] flex items-center justify-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Generate AI Tailored Bullet (Highlight Suggestions)</span>
+        </button>
+
+        <!-- AI SUGGESTION PREVIEW CARD (Visible after generation) -->
+        <div id="aiSuggestionCard" class="hidden space-y-3 p-3.5 rounded-xl bg-gradient-to-b from-indigo-950/40 to-slate-950 border border-indigo-500/40">
+          
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-indigo-300 flex items-center gap-1.5">
+              <i data-lucide="check-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+              AI Tailored Result
+            </span>
+            <span class="text-[10px] text-slate-400 font-mono">Suggested Words Highlighted</span>
+          </div>
+
+          <!-- Highlighted HTML Preview (Shows where the words were inserted) -->
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-indigo-500/30 text-xs text-white leading-relaxed font-sans space-y-1">
+            <div id="aiSuggestionHighlightedHtml" class="leading-relaxed"></div>
+          </div>
+
+          <!-- Impact Explanation -->
+          <div id="aiSuggestionExplanation" class="text-[11px] text-slate-300 italic border-l-2 border-indigo-500/50 pl-2"></div>
+
+          <!-- 1-Click Action Buttons -->
+          <div class="flex items-center gap-2 pt-1">
+            <button onclick="applyAiSuggestionToResume()" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md shadow-emerald-600/30 transition flex items-center justify-center gap-1.5 active:scale-95">
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+              <span>⚡ Replace in Resume</span>
+            </button>
+            <button onclick="insertAiSuggestionAsNewBullet()" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition flex items-center justify-center gap-1" title="Append as an extra bullet point">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add New
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 3: QUICK EDIT TOOLS -->
+      <div class="glass-card rounded-2xl p-4 space-y-2.5">
+        <div class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+          <i data-lucide="sliders" class="w-3.5 h-3.5 text-indigo-400"></i> Document Tools
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <button onclick="addNewBulletToSection('experience')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/60 font-medium transition flex items-center justify-center gap-1.5">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-indigo-400"></i> + Exp Bullet
+          </button>
+          <button onclick="addNewBulletToSection('projects')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/60 font-medium transition flex items-center justify-center gap-1.5">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-emerald-400"></i> + Project Bullet
+          </button>
+        </div>
+        <button onclick="resetToBaseResume()" class="w-full py-1.5 text-center text-[11px] text-slate-400 hover:text-rose-300 transition">
+          ↺ Reset to Stephen's Master Baseline Resume
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- RIGHT PANEL: LIVE ATS RESUME DOCUMENT (7 cols) -->
+    <!-- ========================================== -->
+    <section class="lg:col-span-7 order-1 lg:order-2">
+      
+      <!-- Preview Canvas Bar -->
+      <div class="flex items-center justify-between mb-2 text-xs text-slate-400 px-1">
+        <div class="flex items-center gap-2">
+          <i data-lucide="file-check-2" class="w-4 h-4 text-emerald-400"></i>
+          <span class="font-bold text-slate-200">Live ATS-Standard Document Canvas</span>
+          <span class="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">Single-Column A4</span>
+        </div>
+        <span class="text-[11px] text-slate-400 hidden sm:inline">Click any text to edit directly</span>
+      </div>
+
+      <!-- THE ACTUAL RESUME DOCUMENT (Printable / Exportable) -->
+      <div id="resumeDocWrapper" class="overflow-x-auto rounded-xl shadow-2xl">
+        <div id="resumeDocContainer" class="bg-white text-slate-900 shadow-2xl rounded-sm max-w-[820px] mx-auto min-h-[1080px] p-8 sm:p-12 font-sans text-[12px] leading-relaxed selection:bg-indigo-100 selection:text-indigo-900 border border-slate-200">
+          
+          <!-- HEADER -->
+          <div class="text-center pb-3 border-b border-slate-300 space-y-1">
+            <h1 id="docName" contenteditable="true" onblur="syncDocToState()" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 uppercase">
+              STEPHEN PAUL R
+            </h1>
+            <p id="docTitle" contenteditable="true" onblur="syncDocToState()" class="text-xs sm:text-sm font-bold text-slate-700">
+              GeoAI & Machine Learning Engineer | Computer Vision & RAG Systems
+            </p>
+            <div id="docContact" class="text-[11px] text-slate-600 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 pt-0.5">
+              <span id="docLocation" contenteditable="true" onblur="syncDocToState()">City, Country</span>
+              <span>•</span>
+              <span id="docPhone" contenteditable="true" onblur="syncDocToState()">+91 XXXXX XXXXX</span>
+              <span>•</span>
+              <a id="docEmailLink" href="mailto:candidate@example.com" class="text-indigo-700 hover:underline"><span id="docEmail" contenteditable="true" onblur="syncDocToState()">candidate@example.com</span></a>
+              <span>•</span>
+              <a id="docPortfolioLink" href="http://portfolio-stephen-d0cbd.web.app/" target="_blank" class="text-indigo-700 hover:underline">Portfolio</a>
+              <span>•</span>
+              <a id="docLinkedinLink" href="https://linkedin.com/in/stephenpaul296103267" target="_blank" class="text-indigo-700 hover:underline">LinkedIn</a>
+              <span>•</span>
+              <a id="docGithubLink" href="https://github.com/stephenpaul2509c-ship-it" target="_blank" class="text-indigo-700 hover:underline">GitHub</a>
+            </div>
+          </div>
+
+          <!-- SUMMARY SECTION -->
+          <div class="mt-3.5 space-y-1">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">
+              Professional Summary
+            </h2>
+            <p id="docSummary" contenteditable="true" onblur="syncDocToState()" class="text-slate-800 text-justify leading-relaxed">
+              <!-- Rendered dynamically -->
+            </p>
+          </div>
+
+          <!-- TECHNICAL SKILLS SECTION -->
+          <div class="mt-3.5 space-y-1">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">
+              Technical Skills
+            </h2>
+            <div id="docSkillsContainer" class="space-y-0.5 text-slate-800">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- EXPERIENCE SECTION -->
+          <div class="mt-3.5 space-y-2">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">
+              Professional Experience
+            </h2>
+            <div id="docExperienceContainer" class="space-y-3">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- KEY PROJECTS SECTION -->
+          <div class="mt-3.5 space-y-2">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">
+              Selected Technical Projects
+            </h2>
+            <div id="docProjectsContainer" class="space-y-3">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- EDUCATION SECTION -->
+          <div class="mt-3.5 space-y-1">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">
+              Education
+            </h2>
+            <div id="docEducationContainer">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 border border-slate-700 text-white text-xs px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMsg">Updated successfully</span>
+  </div>
+
+  <!-- JAVASCRIPT APPLICATION CORE -->
+  <script>
+    // Global Application State
+    let currentResume = null;
+    let baseResume = null;
+    let allJobs = [];
+    let selectedJob = null;
+    let atsAnalysis = {
+      score: null,
+      matched_keywords: [],
+      missing_keywords: []
+    };
+    let activeRewriterTarget = 'summary';
+    let activeTargetKeywords = [];
+    let highlightMode = true;
+    let lastAiSuggestion = null;
+
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadInitialData();
+      lucide.createIcons();
+    });
+
+    // Load base resume & jobs list
+    async function loadInitialData() {
+      try {
+        // 1. Fetch base resume
+        const resumeRes = await fetch('/api/resume/base');
+        baseResume = await resumeRes.json();
+        currentResume = JSON.parse(JSON.stringify(baseResume));
+
+        // 2. Fetch jobs list for selector
+        const jobsRes = await fetch('/api/data');
+        const jobsData = await jobsRes.json();
+        allJobs = jobsData.jobs || [];
+
+        populateJobSelectors(allJobs);
+
+        // 3. Check URL query parameters (e.g. ?jobId=...)
+        const urlParams = new URLSearchParams(window.location.search);
+        const jobId = urlParams.get('jobId') || urlParams.get('id');
+
+        if (jobId) {
+          await loadJobContext(jobId);
+        } else {
+          // Default: scan baseline
+          renderResumeDocument();
+          await scanAtsKeywords();
+        }
+
+      } catch (err) {
+        console.error('Initialization error:', err);
+        showToast('Initialized with standard Master resume');
+        if (baseResume) renderResumeDocument();
+      }
+    }
+
+    // Populate Job Dropdowns
+    function populateJobSelectors(jobs) {
+      const headerSel = document.getElementById('headerJobSelector');
+      const mobileSel = document.getElementById('mobileJobSelector');
+      
+      let optionsHtml = `
+        <option value="">🎯 Select Scanned Job to Tailor...</option>
+        <option value="custom">✏️ Custom Job (Manual Paste JD)</option>
+      `;
+
+      jobs.forEach(j => {
+        const title = j.title || 'Role';
+        const company = j.company || 'Company';
+        const platform = j.platform || '';
+        optionsHtml += `<option value="${escapeHtml(j.id)}">${escapeHtml(company)} — ${escapeHtml(title)} (${platform})</option>`;
+      });
+
+      if (headerSel) headerSel.innerHTML = optionsHtml;
+      if (mobileSel) mobileSel.innerHTML = optionsHtml;
+    }
+
+    // Handle Job Selection
+    async function onJobSelected(jobId) {
+      if (!jobId) return;
+      if (jobId === 'custom') {
+        document.getElementById('targetJobTitleInput').value = '';
+        document.getElementById('targetCompanyInput').value = '';
+        document.getElementById('targetJobDescInput').value = '';
+        document.getElementById('targetJobDescInput').focus();
+        showToast('Ready for Custom Job details');
+        return;
+      }
+      await loadJobContext(jobId);
+    }
+
+    // Load specific job details & any previously saved tailored draft
+    async function loadJobContext(jobId) {
+      const found = allJobs.find(j => j.id === jobId || j.link === jobId);
+      if (found) {
+        jobId = found.id;
+        selectedJob = found;
+        document.getElementById('targetJobTitleInput').value = found.title || '';
+        document.getElementById('targetCompanyInput').value = found.company || '';
+        document.getElementById('targetJobDescInput').value = found.description_snippet || '';
+
+        // Sync dropdowns
+        const hSel = document.getElementById('headerJobSelector');
+        const mSel = document.getElementById('mobileJobSelector');
+        if (hSel) hSel.value = jobId;
+        if (mSel) mSel.value = jobId;
+
+        // Check if there is a saved tailored draft for this job
+        try {
+          const draftRes = await fetch(`/api/resume/tailored?jobId=${encodeURIComponent(jobId)}`);
+          const draftData = await draftRes.json();
+          if (draftData.is_saved_draft && draftData.resume_data) {
+            currentResume = draftData.resume_data;
+            showToast(`Loaded saved draft for ${found.company}!`);
+          } else {
+            // Start fresh from base
+            currentResume = JSON.parse(JSON.stringify(baseResume));
+          }
+        } catch (e) {
+          console.warn('Could not load tailored draft:', e);
+        }
+
+        renderResumeDocument();
+        await scanAtsKeywords();
+      }
+    }
+
+    // Scan ATS Keywords
+    async function scanAtsKeywords() {
+      const jobDesc = document.getElementById('targetJobDescInput').value;
+      const jobTitle = document.getElementById('targetJobTitleInput').value;
+      const company = document.getElementById('targetCompanyInput').value;
+
+      try {
+        const res = await fetch('/api/resume/analyze-ats', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            resume_data: currentResume,
+            job_description: jobDesc,
+            job_title: jobTitle,
+            company: company
+          })
+        });
+
+        atsAnalysis = await res.json();
+        updateAtsUI();
+      } catch (err) {
+        console.error('Error scanning ATS:', err);
+      }
+    }
+
+    // Update ATS Metrics and Chips UI
+    function updateAtsUI() {
+      // Score Badge
+      const score = atsAnalysis.score ?? null;
+      const scoreEl = document.getElementById('headerAtsScore');
+      if (scoreEl) scoreEl.innerText = score ?? '—';
+      
+      const badgeContainer = document.getElementById('headerAtsBadge');
+      if (badgeContainer) {
+        if (score >= 85) badgeContainer.className = 'flex items-center gap-1 text-emerald-400 font-extrabold text-sm font-mono';
+        else if (score >= 70) badgeContainer.className = 'flex items-center gap-1 text-amber-400 font-extrabold text-sm font-mono';
+        else badgeContainer.className = 'flex items-center gap-1 text-rose-400 font-extrabold text-sm font-mono';
+      }
+
+      // Missing Keywords Pool
+      const missingCountEl = document.getElementById('missingKeywordsCount');
+      const missingPool = document.getElementById('missingKeywordsPool');
+      const missing = atsAnalysis.missing_keywords || [];
+      if (missingCountEl) missingCountEl.innerText = missing.length;
+
+      if (score === null) {
+        missingPool.textContent = 'Add a job description with recognizable skills to measure keyword coverage.';
+      } else if (missing.length === 0) {
+        missingPool.innerHTML = `<span class="text-[11px] text-emerald-400 font-medium">✓ All recognized keywords are present. Review requirements manually.</span>`;
+      } else {
+        let missingHtml = '';
+        missing.forEach(kw => {
+          missingHtml += `
+            <button onclick="addKeywordToRewriter('${escapeHtml(kw)}')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-xs font-semibold transition active:scale-95 group" title="Click to include in AI bullet rewriter">
+              <span>${escapeHtml(kw)}</span>
+              <span class="text-amber-400 group-hover:text-white font-bold">+</span>
+            </button>
+          `;
+        });
+        missingPool.innerHTML = missingHtml;
+      }
+
+      // Matched Keywords Pool
+      const matchedCountEl = document.getElementById('matchedKeywordsCount');
+      const matchedPool = document.getElementById('matchedKeywordsPool');
+      const matched = atsAnalysis.matched_keywords || [];
+      if (matchedCountEl) matchedCountEl.innerText = matched.length;
+
+      let matchedHtml = '';
+      matched.forEach(kw => {
+        matchedHtml += `
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-xs font-medium">
+            <i data-lucide="check" class="w-2.5 h-2.5 text-emerald-400"></i>
+            <span>${escapeHtml(kw)}</span>
+          </span>
+        `;
+      });
+      matchedPool.innerHTML = matchedHtml || `<span class="text-[11px] text-slate-500 italic">No matches yet.</span>`;
+
+      // Refresh highlight cues on document
+      if (highlightMode) {
+        applyKeywordHighlightsToDocument();
+      }
+
+      lucide.createIcons();
+    }
+
+    // Target Bullet Selected
+    function onTargetBulletSelected(val) {
+      activeRewriterTarget = val;
+      const originalContainer = document.getElementById('originalBulletText');
+      const text = getTargetTextFromResume(val);
+      originalContainer.innerText = text || '(New Custom Bullet)';
+
+      // Auto-suggest target keywords if missing keywords exist
+      if (activeTargetKeywords.length === 0 && atsAnalysis.missing_keywords && atsAnalysis.missing_keywords.length > 0) {
+        activeTargetKeywords = atsAnalysis.missing_keywords.slice(0, 3);
+        renderTargetKeywordChips();
+      }
+    }
+
+    function getTargetTextFromResume(key) {
+      if (!currentResume) return '';
+      if (key === 'summary') return currentResume.summary || '';
+
+      if (key.startsWith('exp_geosavvy_')) {
+        const idx = parseInt(key.replace('exp_geosavvy_', ''));
+        const geoExp = currentResume.experience.find(e => e.id === 'exp_geosavvy');
+        return (geoExp && geoExp.bullets && geoExp.bullets[idx]) ? geoExp.bullets[idx] : '';
+      }
+
+      if (key.startsWith('proj_rag_')) {
+        const idx = parseInt(key.replace('proj_rag_', ''));
+        const proj = currentResume.projects.find(p => p.id === 'proj_rag');
+        return (proj && proj.bullets && proj.bullets[idx]) ? proj.bullets[idx] : '';
+      }
+
+      if (key.startsWith('proj_cadastral_')) {
+        const idx = parseInt(key.replace('proj_cadastral_', ''));
+        const proj = currentResume.projects.find(p => p.id === 'proj_cadastral');
+        return (proj && proj.bullets && proj.bullets[idx]) ? proj.bullets[idx] : '';
+      }
+
+      if (key.startsWith('proj_sign_')) {
+        const idx = parseInt(key.replace('proj_sign_', ''));
+        const proj = currentResume.projects.find(p => p.id === 'proj_sign');
+        return (proj && proj.bullets && proj.bullets[idx]) ? proj.bullets[idx] : '';
+      }
+
+      if (key.startsWith('proj_autocad_')) {
+        const idx = parseInt(key.replace('proj_autocad_', ''));
+        const proj = currentResume.projects.find(p => p.id === 'proj_autocad');
+        return (proj && proj.bullets && proj.bullets[idx]) ? proj.bullets[idx] : '';
+      }
+
+      return '';
+    }
+
+    // Add Keyword to Rewriter
+    function addKeywordToRewriter(kw) {
+      if (!kw || activeTargetKeywords.includes(kw)) return;
+      activeTargetKeywords.push(kw);
+      renderTargetKeywordChips();
+      showToast(`Added '${kw}' to AI target skills`);
+    }
+
+    function addManualKeyword() {
+      const input = document.getElementById('manualKeywordInput');
+      const val = (input.value || '').trim();
+      if (val && !activeTargetKeywords.includes(val)) {
+        activeTargetKeywords.push(val);
+        renderTargetKeywordChips();
+        input.value = '';
+      }
+    }
+
+    function removeTargetKeyword(kw) {
+      activeTargetKeywords = activeTargetKeywords.filter(k => k !== kw);
+      renderTargetKeywordChips();
+    }
+
+    function renderTargetKeywordChips() {
+      const container = document.getElementById('selectedKeywordsChips');
+      if (!container) return;
+      if (activeTargetKeywords.length === 0) {
+        container.innerHTML = `<span class="text-[11px] text-slate-500 italic p-0.5">No target keywords selected yet.</span>`;
+        return;
+      }
+      let html = '';
+      activeTargetKeywords.forEach(kw => {
+        html += `
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-semibold">
+            <span>${escapeHtml(kw)}</span>
+            <button onclick="removeTargetKeyword('${escapeHtml(kw)}')" class="text-indigo-400 hover:text-white font-bold ml-0.5">✕</button>
+          </span>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    // GENERATE AI REWRITE (Strict Requirement: Highlighted Suggestion Preview)
+    async function generateAiRewrite() {
+      const btn = document.getElementById('generateRewriteBtn');
+      const currentText = getTargetTextFromResume(activeRewriterTarget);
+      const jobDesc = document.getElementById('targetJobDescInput').value;
+      const jobTitle = document.getElementById('targetJobTitleInput').value;
+      const company = document.getElementById('targetCompanyInput').value;
+
+      btn.disabled = true;
+      btn.innerHTML = `
+        <div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+        <span>Consulting AI ATS Engine...</span>
+      `;
+
+      try {
+        const res = await fetch('/api/resume/suggest-paragraph', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            section_id: activeRewriterTarget,
+            current_text: currentText,
+            target_keywords: activeTargetKeywords,
+            job_title: jobTitle,
+            company: company,
+            job_description: jobDesc,
+            custom_instruction: 'Emphasize Stephen 1 YOE Geospatial ML, quantitative impact, and direct ATS keyword alignment.'
+          })
+        });
+
+        const result = await res.json();
+        lastAiSuggestion = result;
+
+        // Display AI Suggestion Card
+        const card = document.getElementById('aiSuggestionCard');
+        card.classList.remove('hidden');
+
+        // STRICT REQUIREMENT: Render the highlighted HTML showing where the words were placed
+        const previewEl = document.getElementById('aiSuggestionHighlightedHtml');
+        previewEl.innerHTML = result.highlighted_html || result.suggested_text;
+
+        const explainEl = document.getElementById('aiSuggestionExplanation');
+        explainEl.innerText = result.explanation || `Incorporate ${activeTargetKeywords.join(', ')} with quantifiable performance impact.`;
+
+        showToast('AI suggestion generated! Review highlighted keywords below.');
+      } catch (err) {
+        console.error('Error generating rewrite:', err);
+        showToast('Error generating AI rewrite');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Generate AI Tailored Bullet (Highlight Suggestions)</span>
+        `;
+        lucide.createIcons();
+      }
+    }
+
+    // 1-Click Apply AI Suggestion to Resume
+    function applyAiSuggestionToResume() {
+      if (!lastAiSuggestion || !lastAiSuggestion.suggested_text) return;
+      const cleanText = lastAiSuggestion.suggested_text;
+
+      applyTextToResumeKey(activeRewriterTarget, cleanText);
+      renderResumeDocument();
+      scanAtsKeywords();
+      showToast('⚡ Replaced in resume live! ATS score updated.');
+
+      // Hide suggestion card after applying
+      document.getElementById('aiSuggestionCard').classList.add('hidden');
+    }
+
+    function insertAiSuggestionAsNewBullet() {
+      if (!lastAiSuggestion || !lastAiSuggestion.suggested_text) return;
+      const cleanText = lastAiSuggestion.suggested_text;
+
+      // Add to active section
+      if (activeRewriterTarget.startsWith('exp_')) {
+        const geoExp = currentResume.experience.find(e => e.id === 'exp_geosavvy');
+        if (geoExp) geoExp.bullets.push(cleanText);
+      } else if (activeRewriterTarget.startsWith('proj_')) {
+        const proj = currentResume.projects[0];
+        if (proj) proj.bullets.push(cleanText);
+      } else {
+        const geoExp = currentResume.experience.find(e => e.id === 'exp_geosavvy');
+        if (geoExp) geoExp.bullets.push(cleanText);
+      }
+
+      renderResumeDocument();
+      scanAtsKeywords();
+      showToast('➕ Appended as new bullet point!');
+      document.getElementById('aiSuggestionCard').classList.add('hidden');
+    }
+
+    function applyTextToResumeKey(key, text) {
+      if (!currentResume) return;
+      if (key === 'summary') {
+        currentResume.summary = text;
+        return;
+      }
+      if (key.startsWith('exp_geosavvy_')) {
+        const idx = parseInt(key.replace('exp_geosavvy_', ''));
+        const geoExp = currentResume.experience.find(e => e.id === 'exp_geosavvy');
+        if (geoExp && geoExp.bullets) geoExp.bullets[idx] = text;
+        return;
+      }
+      if (key.startsWith('proj_rag_')) {
+        const idx = parseInt(key.replace('proj_rag_', ''));
+        const proj = currentResume.projects.find(p => p.id === 'proj_rag');
+        if (proj && proj.bullets) proj.bullets[idx] = text;
+        return;
+      }
+      if (key.startsWith('proj_cadastral_')) {
+        const idx = parseInt(key.replace('proj_cadastral_', ''));
+        const proj = currentResume.projects.find(p => p.id === 'proj_cadastral');
+        if (proj && proj.bullets) proj.bullets[idx] = text;
+        return;
+      }
+      if (key.startsWith('proj_sign_')) {
+        const idx = parseInt(key.replace('proj_sign_', ''));
+        const proj = currentResume.projects.find(p => p.id === 'proj_sign');
+        if (proj && proj.bullets) proj.bullets[idx] = text;
+        return;
+      }
+      if (key.startsWith('proj_autocad_')) {
+        const idx = parseInt(key.replace('proj_autocad_', ''));
+        const proj = currentResume.projects.find(p => p.id === 'proj_autocad');
+        if (proj && proj.bullets) proj.bullets[idx] = text;
+        return;
+      }
+      if (key === 'custom_new') {
+        const geoExp = currentResume.experience.find(e => e.id === 'exp_geosavvy');
+        if (geoExp) geoExp.bullets.push(text);
+      }
+    }
+
+    // Quick Section Add Buttons
+    function addNewBulletToSection(section) {
+      if (section === 'experience') {
+        const geoExp = currentResume.experience.find(e => e.id === 'exp_geosavvy');
+        if (geoExp) {
+          geoExp.bullets.push('Architected automated data pipeline and inference model integrating newly introduced enterprise technologies, driving high reliability.');
+        }
+      } else if (section === 'projects') {
+        const rProj = currentResume.projects[0];
+        if (rProj) {
+          rProj.bullets.push('Engineered modular inference microservices and vector indices, optimizing latency and accuracy.');
+        }
+      }
+      renderResumeDocument();
+      scanAtsKeywords();
+      showToast('Added new bullet. Click on text to edit!');
+    }
+
+    // Delete bullet point
+    function deleteBullet(sectionType, parentId, index) {
+      if (sectionType === 'experience') {
+        const exp = currentResume.experience.find(e => e.id === parentId);
+        if (exp && exp.bullets) {
+          exp.bullets.splice(index, 1);
+        }
+      } else if (sectionType === 'projects') {
+        const proj = currentResume.projects.find(p => p.id === parentId);
+        if (proj && proj.bullets) {
+          proj.bullets.splice(index, 1);
+        }
+      }
+      renderResumeDocument();
+      scanAtsKeywords();
+      showToast('Bullet point removed');
+    }
+
+    // Reset to Master Baseline Resume
+    function resetToBaseResume() {
+      if (!confirm('Reset all changes back to Stephen\'s Master Baseline Resume?')) return;
+      currentResume = JSON.parse(JSON.stringify(baseResume));
+      renderResumeDocument();
+      scanAtsKeywords();
+      showToast('↺ Reset to Master Baseline Resume');
+    }
+
+    // RENDER RESUME DOCUMENT CANVAS
+    function renderResumeDocument() {
+      if (!currentResume) return;
+
+      // Personal & Contact
+      const p = currentResume.personal || {};
+      document.getElementById('docName').innerText = p.name || 'STEPHEN PAUL R';
+      document.getElementById('docTitle').innerText = p.title || 'GeoAI & Machine Learning Engineer';
+      document.getElementById('docLocation').innerText = p.location || 'City, Country';
+      document.getElementById('docPhone').innerText = p.phone || '';
+      document.getElementById('docEmail').innerText = p.email || '';
+      document.getElementById('docEmailLink').href = p.email ? `mailto:${p.email}` : '#';
+
+      // Summary
+      document.getElementById('docSummary').innerText = currentResume.summary || '';
+
+      // Skills
+      const skillsContainer = document.getElementById('docSkillsContainer');
+      let skillsHtml = '';
+      if (currentResume.skills && typeof currentResume.skills === 'object') {
+        for (const [cat, skillList] of Object.entries(currentResume.skills)) {
+          skillsHtml += `
+            <div class="flex items-baseline gap-1.5 leading-snug">
+              <span class="font-bold text-slate-900 shrink-0">• ${escapeHtml(cat)}:</span>
+              <span class="text-slate-700" contenteditable="true" onblur="syncSkillsToState('${escapeHtml(cat)}', this.innerText)">${escapeHtml(skillList)}</span>
+            </div>
+          `;
+        }
+      }
+      skillsContainer.innerHTML = skillsHtml;
+
+      // Experience
+      const expContainer = document.getElementById('docExperienceContainer');
+      let expHtml = '';
+      (currentResume.experience || []).forEach(exp => {
+        let bulletsHtml = '';
+        (exp.bullets || []).forEach((b, bIdx) => {
+          bulletsHtml += `
+            <li class="relative group/bullet pl-1 text-justify">
+              <span class="bullet-text" contenteditable="true" onblur="syncExperienceBullet('${exp.id}', ${bIdx}, this.innerText)">${escapeHtml(b)}</span>
+              <span class="edit-ctrl opacity-0 group-hover/bullet:opacity-100 transition inline-flex items-center gap-1 ml-1.5 align-middle no-print">
+                <button onclick="editBulletInAiRewriter('exp_${exp.id}_${bIdx}')" class="text-[9px] bg-indigo-50 text-indigo-600 hover:bg-indigo-100 px-1 py-0.5 rounded border border-indigo-200" title="Rewrite with AI">🤖 Rewrite</button>
+                <button onclick="deleteBullet('experience', '${exp.id}', ${bIdx})" class="text-[9px] bg-rose-50 text-rose-600 hover:bg-rose-100 px-1 py-0.5 rounded border border-rose-200" title="Delete bullet">✕</button>
+              </span>
+            </li>
+          `;
+        });
+
+        expHtml += `
+          <div class="space-y-1">
+            <div class="flex items-baseline justify-between font-bold text-slate-900">
+              <div class="text-xs sm:text-[13px] flex items-center gap-1.5">
+                <span contenteditable="true" onblur="syncExpRole('${exp.id}', this.innerText)">${escapeHtml(exp.role)}</span>
+                <span class="text-slate-400 font-normal">|</span>
+                <span class="text-indigo-900" contenteditable="true" onblur="syncExpCompany('${exp.id}', this.innerText)">${escapeHtml(exp.company)}</span>
+              </div>
+              <div class="text-[11px] text-slate-600 font-medium shrink-0">
+                <span>${escapeHtml(exp.period || '')}</span>
+              </div>
+            </div>
+            <ul class="list-disc list-outside pl-4 space-y-1 text-slate-800 text-[11.5px]">
+              ${bulletsHtml}
+            </ul>
+          </div>
+        `;
+      });
+      expContainer.innerHTML = expHtml;
+
+      // Projects
+      const projContainer = document.getElementById('docProjectsContainer');
+      let projHtml = '';
+      (currentResume.projects || []).forEach(proj => {
+        let pBulletsHtml = '';
+        (proj.bullets || []).forEach((b, bIdx) => {
+          pBulletsHtml += `
+            <li class="relative group/bullet pl-1 text-justify">
+              <span class="bullet-text" contenteditable="true" onblur="syncProjectBullet('${proj.id}', ${bIdx}, this.innerText)">${escapeHtml(b)}</span>
+              <span class="edit-ctrl opacity-0 group-hover/bullet:opacity-100 transition inline-flex items-center gap-1 ml-1.5 align-middle no-print">
+                <button onclick="editBulletInAiRewriter('proj_${proj.id}_${bIdx}')" class="text-[9px] bg-indigo-50 text-indigo-600 hover:bg-indigo-100 px-1 py-0.5 rounded border border-indigo-200" title="Rewrite with AI">🤖 Rewrite</button>
+                <button onclick="deleteBullet('projects', '${proj.id}', ${bIdx})" class="text-[9px] bg-rose-50 text-rose-600 hover:bg-rose-100 px-1 py-0.5 rounded border border-rose-200" title="Delete bullet">✕</button>
+              </span>
+            </li>
+          `;
+        });
+
+        projHtml += `
+          <div class="space-y-0.5">
+            <div class="flex flex-wrap items-baseline justify-between text-slate-900 font-bold">
+              <div class="text-xs sm:text-[13px] flex items-center gap-1.5">
+                <span contenteditable="true" onblur="syncProjectTitle('${proj.id}', this.innerText)">${escapeHtml(proj.title)}</span>
+              </div>
+            </div>
+            <div class="text-[10.5px] text-slate-600 italic">
+              Technologies: <span class="text-slate-800 font-medium not-italic" contenteditable="true" onblur="syncProjectTech('${proj.id}', this.innerText)">${escapeHtml(proj.technologies || '')}</span>
+            </div>
+            <ul class="list-disc list-outside pl-4 space-y-1 text-slate-800 text-[11.5px] pt-0.5">
+              ${pBulletsHtml}
+            </ul>
+          </div>
+        `;
+      });
+      projContainer.innerHTML = projHtml;
+
+      // Education
+      const eduContainer = document.getElementById('docEducationContainer');
+      let eduHtml = '';
+      (currentResume.education || []).forEach(edu => {
+        eduHtml += `
+          <div class="space-y-0.5 text-slate-800">
+            <div class="flex items-baseline justify-between font-bold text-slate-900">
+              <span class="text-xs sm:text-[13px]">${escapeHtml(edu.degree)}</span>
+              <span class="text-[11px] text-slate-600 font-medium">${escapeHtml(edu.period)}</span>
+            </div>
+            <div class="text-[11px] text-slate-600">
+              ${escapeHtml(edu.institution)} • ${escapeHtml(edu.location || 'India')}
+            </div>
+            <div class="text-[10.5px] text-slate-600">
+              Coursework: <span class="text-slate-700">${escapeHtml(edu.coursework || '')}</span>
+            </div>
+          </div>
+        `;
+      });
+      eduContainer.innerHTML = eduHtml;
+
+      if (highlightMode) {
+        applyKeywordHighlightsToDocument();
+      }
+    }
+
+    // Synchronize inline edits back to in-memory state
+    function syncDocToState() {
+      if (!currentResume) return;
+      currentResume.personal.name = document.getElementById('docName').innerText.trim();
+      currentResume.personal.title = document.getElementById('docTitle').innerText.trim();
+      currentResume.personal.location = document.getElementById('docLocation').innerText.trim();
+      currentResume.personal.phone = document.getElementById('docPhone').innerText.trim();
+      currentResume.personal.email = document.getElementById('docEmail').innerText.trim();
+      currentResume.summary = document.getElementById('docSummary').innerText.trim();
+      scanAtsKeywords();
+    }
+
+    function syncSkillsToState(cat, val) {
+      if (currentResume && currentResume.skills) {
+        currentResume.skills[cat] = val.trim();
+        scanAtsKeywords();
+      }
+    }
+
+    function syncExperienceBullet(expId, bIdx, text) {
+      if (currentResume && currentResume.experience) {
+        const exp = currentResume.experience.find(e => e.id === expId);
+        if (exp && exp.bullets && exp.bullets[bIdx] !== undefined) {
+          exp.bullets[bIdx] = text.trim();
+          scanAtsKeywords();
+        }
+      }
+    }
+
+    function syncProjectBullet(projId, bIdx, text) {
+      if (currentResume && currentResume.projects) {
+        const proj = currentResume.projects.find(p => p.id === projId);
+        if (proj && proj.bullets && proj.bullets[bIdx] !== undefined) {
+          proj.bullets[bIdx] = text.trim();
+          scanAtsKeywords();
+        }
+      }
+    }
+
+    function syncExpRole(expId, text) {
+      const exp = currentResume.experience.find(e => e.id === expId);
+      if (exp) exp.role = text.trim();
+    }
+    function syncExpCompany(expId, text) {
+      const exp = currentResume.experience.find(e => e.id === expId);
+      if (exp) exp.company = text.trim();
+    }
+    function syncProjectTitle(projId, text) {
+      const proj = currentResume.projects.find(p => p.id === projId);
+      if (proj) proj.title = text.trim();
+    }
+    function syncProjectTech(projId, text) {
+      const proj = currentResume.projects.find(p => p.id === projId);
+      if (proj) proj.technologies = text.trim();
+    }
+
+    function editBulletInAiRewriter(targetKey) {
+      const sel = document.getElementById('sectionTargetSelector');
+      if (sel) {
+        sel.value = targetKey;
+        onTargetBulletSelected(targetKey);
+        document.getElementById('sectionTargetSelector').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Toggle ATS Highlights ON/OFF
+    function toggleKeywordHighlights() {
+      highlightMode = !highlightMode;
+      const btnText = document.getElementById('highlightToggleText');
+      if (highlightMode) {
+        btnText.innerText = 'Highlights ON';
+        document.getElementById('toggleHighlightBtn').classList.add('border-amber-400');
+        applyKeywordHighlightsToDocument();
+        showToast('ATS keyword highlighting enabled');
+      } else {
+        btnText.innerText = 'Highlights OFF';
+        document.getElementById('toggleHighlightBtn').classList.remove('border-amber-400');
+        removeKeywordHighlightsFromDocument();
+        showToast('ATS keyword highlighting disabled');
+      }
+    }
+
+    // Apply visual highlight pills to resume text
+    function applyKeywordHighlightsToDocument() {
+      const container = document.getElementById('resumeDocContainer');
+      container.classList.add('doc-highlight-active');
+      const keywords = (atsAnalysis.matched_keywords || []).concat(activeTargetKeywords);
+      if (keywords.length === 0) return;
+
+      // Highlight in bullet points
+      const bullets = container.querySelectorAll('.bullet-text, #docSummary');
+      bullets.forEach(el => {
+        let rawText = el.innerText;
+        // Don't replace if active editing
+        if (document.activeElement === el) return;
+        
+        let highlighted = rawText;
+        keywords.forEach(kw => {
+          if (!kw || kw.length < 2) return;
+          const re = new RegExp(`(?<![a-zA-Z0-9])(${escapeRegExp(kw)})(?![a-zA-Z0-9])`, 'gi');
+          highlighted = highlighted.replace(re, '<span class="keyword-hit">$1</span>');
+        });
+        if (highlighted !== rawText) {
+          el.innerHTML = highlighted;
+        }
+      });
+    }
+
+    function removeKeywordHighlightsFromDocument() {
+      const container = document.getElementById('resumeDocContainer');
+      container.classList.remove('doc-highlight-active');
+      const hits = container.querySelectorAll('.keyword-hit');
+      hits.forEach(h => {
+        h.replaceWith(document.createTextNode(h.innerText));
+      });
+    }
+
+    // Save Tailored Resume State to Cloud
+    async function saveTailoredResume() {
+      const jobId = (selectedJob && selectedJob.id) ? selectedJob.id : `custom_${Date.now()}`;
+      const company = document.getElementById('targetCompanyInput').value || 'Target Company';
+      const title = document.getElementById('targetJobTitleInput').value || 'Target Role';
+
+      try {
+        const res = await fetch('/api/resume/save-tailored', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            job_id: jobId,
+            company: company,
+            title: title,
+            resume_data: currentResume,
+            ats_score: atsAnalysis.score ?? null
+          })
+        });
+        const d = await res.json();
+        if (d.success) {
+          showToast(`💾 Saved tailored resume for ${company}! Synced with cloud.`);
+        }
+      } catch (err) {
+        showToast('Failed to save tailored resume');
+      }
+    }
+
+    // Browser print preserves selectable text instead of rasterizing the resume.
+    async function downloadResumePDF() {
+      removeKeywordHighlightsFromDocument();
+      showToast('Choose Save as PDF in the print dialog.');
+      window.print();
+      if (highlightMode) applyKeywordHighlightsToDocument();
+    }
+
+    function toggleJdCollapse() {
+      const jd = document.getElementById('jdContainer');
+      const btn = document.getElementById('jdToggleBtn');
+      if (jd.classList.contains('hidden')) {
+        jd.classList.remove('hidden');
+        btn.innerText = 'Collapse JD';
+      } else {
+        jd.classList.add('hidden');
+        btn.innerText = 'Expand JD';
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      const m = document.getElementById('toastMsg');
+      m.innerText = msg;
+      t.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        t.classList.add('translate-y-20', 'opacity-0');
+      }, 3500);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeRegExp(string) {
+      return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+  </script>
+
+</body>
+</html>
+

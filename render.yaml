@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: ai-job-hunter-dashboard
+    runtime: python
+    buildCommand: pip install -r requirements-dashboard.txt
+    startCommand: python dashboard_server.py
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: DASHBOARD_ADMIN_USERNAME
+        sync: false
+      - key: DASHBOARD_PASSWORD_HASH
+        sync: false
+      - key: DASHBOARD_BOT_SYNC_TOKEN
+        sync: false
+      - key: DASHBOARD_COOKIE_SECURE
+        value: "true"
+      - key: DASHBOARD_PUBLIC_ORIGIN
+        sync: false
+

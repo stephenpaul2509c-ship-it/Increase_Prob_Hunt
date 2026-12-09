@@ -1,0 +1,2816 @@
+{
+  "Reva": {
+    "slug": "reva",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Reva%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Reva%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "ThinkNovaa": {
+    "slug": "thinknovaa",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=ThinkNovaa%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=ThinkNovaa%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Valeo": {
+    "slug": "valeo",
+    "exists": true,
+    "reviews_url": "https://www.ambitionbox.com/reviews/valeo-reviews",
+    "interviews_url": "https://www.ambitionbox.com/interviews/valeo-interview-questions"
+  },
+  "THINK LAB, BME, NITRR": {
+    "slug": "think-lab-bme-nitrr",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=THINK%20LAB%2C%20BME%2C%20NITRR%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=THINK%20LAB%2C%20BME%2C%20NITRR%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Moody's Corporation": {
+    "slug": "moody-s-corporation",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Moody%27s%20Corporation%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Moody%27s%20Corporation%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Ekshvaku Tech Innovations": {
+    "slug": "ekshvaku-tech-innovations",
+    "exists": true,
+    "reviews_url": "https://www.ambitionbox.com/reviews/ekshvaku-tech-innovations-reviews",
+    "interviews_url": "https://www.ambitionbox.com/interviews/ekshvaku-tech-innovations-interview-questions"
+  },
+  "Bristol Myers Squibb": {
+    "slug": "bristol-myers-squibb",
+    "exists": true,
+    "reviews_url": "https://www.ambitionbox.com/reviews/bristol-myers-squibb-reviews",
+    "interviews_url": "https://www.ambitionbox.com/interviews/bristol-myers-squibb-interview-questions"
+  },
+  "woodfrog": {
+    "slug": "woodfrog",
+    "exists": true,
+    "reviews_url": "https://www.ambitionbox.com/reviews/woodfrog-reviews",
+    "interviews_url": "https://www.ambitionbox.com/interviews/woodfrog-interview-questions"
+  },
+  "Greif": {
+    "slug": "greif",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Greif%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Greif%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Auxo Talent": {
+    "slug": "auxo-talent",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Auxo%20Talent%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Auxo%20Talent%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Capgemini": {
+    "slug": "capgemini",
+    "exists": true,
+    "reviews_url": "https://www.ambitionbox.com/reviews/capgemini-reviews",
+    "interviews_url": "https://www.ambitionbox.com/interviews/capgemini-interview-questions"
+  },
+  "OneShopAI": {
+    "slug": "oneshopai",
+    "exists": true,
+    "reviews_url": "https://www.ambitionbox.com/reviews/oneshopai-reviews",
+    "interviews_url": "https://www.ambitionbox.com/interviews/oneshopai-interview-questions"
+  },
+  "Pinnacle Industrial Controls Pvt. Ltd.": {
+    "slug": "pinnacle-industrial-controls",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Pinnacle%20Industrial%20Controls%20Pvt.%20Ltd.%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Pinnacle%20Industrial%20Controls%20Pvt.%20Ltd.%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "QWR": {
+    "slug": "qwr",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=QWR%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=QWR%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "DATA POEM": {
+    "slug": "data-poem",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=DATA%20POEM%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=DATA%20POEM%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Zemoso Technologies": {
+    "slug": "zemoso-technologies",
+    "exists": true,
+    "reviews_url": "https://www.ambitionbox.com/reviews/zemoso-technologies-reviews",
+    "interviews_url": "https://www.ambitionbox.com/interviews/zemoso-technologies-interview-questions"
+  },
+  "Aurum Group": {
+    "slug": "aurum-group",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Aurum%20Group%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Aurum%20Group%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "RamAI": {
+    "slug": "ramai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=RamAI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=RamAI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Niransoft Technologies Private Limited": {
+    "slug": "niransoft-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Niransoft%20Technologies%20Private%20Limited%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Niransoft%20Technologies%20Private%20Limited%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Lear Labs": {
+    "slug": "lear-labs",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Lear%20Labs%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Lear%20Labs%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Vortenza Systems": {
+    "slug": "vortenza-systems",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Vortenza%20Systems%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Vortenza%20Systems%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Marktine Technology Solutions Pvt Ltd": {
+    "slug": "marktine-technology-solutions",
+    "exists": true,
+    "reviews_url": "https://www.ambitionbox.com/reviews/marktine-technology-solutions-reviews",
+    "interviews_url": "https://www.ambitionbox.com/interviews/marktine-technology-solutions-interview-questions"
+  },
+  "IQ-EQ": {
+    "slug": "iq-eq",
+    "exists": true,
+    "reviews_url": "https://www.ambitionbox.com/reviews/iq-eq-reviews",
+    "interviews_url": "https://www.ambitionbox.com/interviews/iq-eq-interview-questions"
+  },
+  "ClearQuote": {
+    "slug": "clearquote",
+    "exists": true,
+    "reviews_url": "https://www.ambitionbox.com/reviews/clearquote-reviews",
+    "interviews_url": "https://www.ambitionbox.com/interviews/clearquote-interview-questions"
+  },
+  "Appen": {
+    "slug": "appen",
+    "exists": true,
+    "reviews_url": "https://www.ambitionbox.com/reviews/appen-reviews",
+    "interviews_url": "https://www.ambitionbox.com/interviews/appen-interview-questions"
+  },
+  "Costco IT": {
+    "slug": "costco-it",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Costco%20IT%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Costco%20IT%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Talentgigs": {
+    "slug": "talentgigs",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Talentgigs%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Talentgigs%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Veetrag Robotics": {
+    "slug": "veetrag-robotics",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Veetrag%20Robotics%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Veetrag%20Robotics%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "LinkedIn": {
+    "slug": "linkedin",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=LinkedIn%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=LinkedIn%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Silicon Interfaces": {
+    "slug": "silicon-interfaces",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Silicon%20Interfaces%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Silicon%20Interfaces%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Oriana Academy": {
+    "slug": "oriana-academy",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Oriana%20Academy%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Oriana%20Academy%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Shaerp Tech": {
+    "slug": "shaerp-tech",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Shaerp%20Tech%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Shaerp%20Tech%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Neubodhi": {
+    "slug": "neubodhi",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Neubodhi%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Neubodhi%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "TUNGSTEN FITNESS CLUB PRIVATE LIMITED": {
+    "slug": "tungsten-fitness-club",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=TUNGSTEN%20FITNESS%20CLUB%20PRIVATE%20LIMITED%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=TUNGSTEN%20FITNESS%20CLUB%20PRIVATE%20LIMITED%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "RefreshWave Enterprises": {
+    "slug": "refreshwave-enterprises",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=RefreshWave%20Enterprises%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=RefreshWave%20Enterprises%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "IZOOlogic": {
+    "slug": "izoologic",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=IZOOlogic%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=IZOOlogic%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "VibeLevel.ai": {
+    "slug": "vibelevel-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=VibeLevel.ai%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=VibeLevel.ai%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Dailoqa": {
+    "slug": "dailoqa",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Dailoqa%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Dailoqa%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Northstar": {
+    "slug": "northstar",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Northstar%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Northstar%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Omokai": {
+    "slug": "omokai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Omokai%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Omokai%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "the affordable organic store": {
+    "slug": "the-affordable-organic-store",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=the%20affordable%20organic%20store%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=the%20affordable%20organic%20store%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Transit Terminal": {
+    "slug": "transit-terminal",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Transit%20Terminal%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Transit%20Terminal%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "QbytX": {
+    "slug": "qbytx",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=QbytX%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=QbytX%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Perimattic": {
+    "slug": "perimattic",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Perimattic%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Perimattic%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Keshava Elite Projects": {
+    "slug": "keshava-elite-projects",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Keshava%20Elite%20Projects%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Keshava%20Elite%20Projects%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Astrotalk": {
+    "slug": "astrotalk",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Astrotalk%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Astrotalk%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Parul University": {
+    "slug": "parul-university",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Parul%20University%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Parul%20University%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "GeeksGod": {
+    "slug": "geeksgod",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=GeeksGod%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=GeeksGod%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Infinibs": {
+    "slug": "infinibs",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Infinibs%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Infinibs%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "GeoCareerGo": {
+    "slug": "geocareergo",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=GeoCareerGo%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=GeoCareerGo%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Entiovi Technologies": {
+    "slug": "entiovi-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Entiovi%20Technologies%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Entiovi%20Technologies%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Sky Systems, Inc. (SkySys)": {
+    "slug": "sky-systems",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Sky%20Systems%2C%20Inc.%20%28SkySys%29%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Sky%20Systems%2C%20Inc.%20%28SkySys%29%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "BBI": {
+    "slug": "bbi",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=BBI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=BBI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "The Aurum Group": {
+    "slug": "the-aurum-group",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=The%20Aurum%20Group%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=The%20Aurum%20Group%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Infosys Limited": {
+    "slug": "infosys",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Infosys%20Limited%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Infosys%20Limited%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Newcold": {
+    "slug": "newcold",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Newcold%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Newcold%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "SkillOrbit": {
+    "slug": "skillorbit",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=SkillOrbit%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=SkillOrbit%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "validus fintech services pvt ltd": {
+    "slug": "validus-fintech-services",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=validus%20fintech%20services%20pvt%20ltd%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=validus%20fintech%20services%20pvt%20ltd%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "KLA": {
+    "slug": "kla",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=KLA%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=KLA%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Indian Institute of Technology Kanpur": {
+    "slug": "indian-institute-of-technology-kanpur",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Indian%20Institute%20of%20Technology%20Kanpur%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Indian%20Institute%20of%20Technology%20Kanpur%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Gitforce": {
+    "slug": "gitforce",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Gitforce%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Gitforce%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Margadeshaka": {
+    "slug": "margadeshaka",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Margadeshaka%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Margadeshaka%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Medico Workforce": {
+    "slug": "medico-workforce",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Medico%20Workforce%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Medico%20Workforce%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Gosuper Edtech": {
+    "slug": "gosuper-edtech",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Gosuper%20Edtech%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Gosuper%20Edtech%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Linde": {
+    "slug": "linde",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Linde%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Linde%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Qualcomm": {
+    "slug": "qualcomm",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Qualcomm%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Qualcomm%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Teradata": {
+    "slug": "teradata",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Teradata%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Teradata%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "SAP": {
+    "slug": "sap",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=SAP%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=SAP%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "STEMpedia": {
+    "slug": "stempedia",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=STEMpedia%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=STEMpedia%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Updatevalley": {
+    "slug": "updatevalley",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Updatevalley%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Updatevalley%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "dwarfeye labs": {
+    "slug": "dwarfeye-labs",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=dwarfeye%20labs%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=dwarfeye%20labs%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Tata Consultancy Services": {
+    "slug": "tata-consultancy-services",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Tata%20Consultancy%20Services%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Tata%20Consultancy%20Services%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Kumaran Systems": {
+    "slug": "kumaran-systems",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Kumaran%20Systems%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Kumaran%20Systems%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "The Nexus Hub": {
+    "slug": "the-nexus-hub",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=The%20Nexus%20Hub%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=The%20Nexus%20Hub%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Technovateone": {
+    "slug": "technovateone",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Technovateone%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Technovateone%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Buckrate": {
+    "slug": "buckrate",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Buckrate%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Buckrate%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Arkive": {
+    "slug": "arkive",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Arkive%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Arkive%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Hurrey": {
+    "slug": "hurrey",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Hurrey%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Hurrey%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Sony Research India": {
+    "slug": "sony-research",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Sony%20Research%20India%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Sony%20Research%20India%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Amber Wings Co": {
+    "slug": "amber-wings-co",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Amber%20Wings%20Co%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Amber%20Wings%20Co%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Megaminds IT Services": {
+    "slug": "megaminds-it-services",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Megaminds%20IT%20Services%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Megaminds%20IT%20Services%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Newton School Of Technology": {
+    "slug": "newton-school-of-technology",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Newton%20School%20Of%20Technology%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Newton%20School%20Of%20Technology%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "NewGrid Consulting LLC": {
+    "slug": "newgrid-consulting",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=NewGrid%20Consulting%20LLC%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=NewGrid%20Consulting%20LLC%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Publicis Sapient": {
+    "slug": "publicis-sapient",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Publicis%20Sapient%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Publicis%20Sapient%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Venusaur": {
+    "slug": "venusaur",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Venusaur%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Venusaur%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Webilent Technology, Inc.": {
+    "slug": "webilent-technology",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Webilent%20Technology%2C%20Inc.%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Webilent%20Technology%2C%20Inc.%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Qtest Solutions": {
+    "slug": "qtest-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Qtest%20Solutions%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Qtest%20Solutions%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Anvenssa Consultancy Private Limited": {
+    "slug": "anvenssa-consultancy",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Anvenssa%20Consultancy%20Private%20Limited%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Anvenssa%20Consultancy%20Private%20Limited%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "State Street": {
+    "slug": "state-street",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=State%20Street%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=State%20Street%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Collins Aerospace": {
+    "slug": "collins-aerospace",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Collins%20Aerospace%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Collins%20Aerospace%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Rancho Labs": {
+    "slug": "rancho-labs",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Rancho%20Labs%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Rancho%20Labs%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Miracle Eye Pvt Ltd": {
+    "slug": "miracle-eye",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Miracle%20Eye%20Pvt%20Ltd%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Miracle%20Eye%20Pvt%20Ltd%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "MediNex Workforce": {
+    "slug": "medinex-workforce",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=MediNex%20Workforce%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=MediNex%20Workforce%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Officeworks GCC India": {
+    "slug": "officeworks-gcc",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Officeworks%20GCC%20India%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Officeworks%20GCC%20India%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Zoid Technologies Private Limited": {
+    "slug": "zoid-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Zoid%20Technologies%20Private%20Limited%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Zoid%20Technologies%20Private%20Limited%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Standard Chartered India": {
+    "slug": "standard-chartered",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Standard%20Chartered%20India%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Standard%20Chartered%20India%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Nestbotics": {
+    "slug": "nestbotics",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Nestbotics%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Nestbotics%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Analytix Business Solutions (India) Pvt. Ltd.": {
+    "slug": "analytix-business-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Analytix%20Business%20Solutions%20%28India%29%20Pvt.%20Ltd.%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Analytix%20Business%20Solutions%20%28India%29%20Pvt.%20Ltd.%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "FICO": {
+    "slug": "fico",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=FICO%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=FICO%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "RecruitBots AI": {
+    "slug": "recruitbots-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=RecruitBots%20AI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=RecruitBots%20AI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "quantum heaps": {
+    "slug": "quantum-heaps",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=quantum%20heaps%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=quantum%20heaps%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Poshmark": {
+    "slug": "poshmark",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Poshmark%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Poshmark%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "BESTPEERS INFOSYSTEM": {
+    "slug": "bestpeers-infosystem",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=BESTPEERS%20INFOSYSTEM%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=BESTPEERS%20INFOSYSTEM%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Accenture": {
+    "slug": "accenture",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Accenture%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Accenture%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "TalentXO": {
+    "slug": "talentxo",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=TalentXO%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=TalentXO%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Resortlife.travel": {
+    "slug": "resortlife-travel",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Resortlife.travel%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Resortlife.travel%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "EXL": {
+    "slug": "exl",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=EXL%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=EXL%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Riyalabs.ai": {
+    "slug": "riyalabs-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Riyalabs.ai%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Riyalabs.ai%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Bureau": {
+    "slug": "bureau",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Bureau%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Bureau%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Biz-Tech Analytics": {
+    "slug": "biz-tech-analytics",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Biz-Tech%20Analytics%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Biz-Tech%20Analytics%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Presidency University Bangalore": {
+    "slug": "presidency-university-bangalore",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Presidency%20University%20Bangalore%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Presidency%20University%20Bangalore%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "AAVIL Inc": {
+    "slug": "aavil",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=AAVIL%20Inc%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=AAVIL%20Inc%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Precise3DM": {
+    "slug": "precise3dm",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Precise3DM%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Precise3DM%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "YNOS Venture Engine": {
+    "slug": "ynos-venture-engine",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=YNOS%20Venture%20Engine%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=YNOS%20Venture%20Engine%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "GVH TECHNOLOGIES PRIVATE LIMITED": {
+    "slug": "gvh-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=GVH%20TECHNOLOGIES%20PRIVATE%20LIMITED%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=GVH%20TECHNOLOGIES%20PRIVATE%20LIMITED%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "HuntingCube": {
+    "slug": "huntingcube",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=HuntingCube%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=HuntingCube%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "HabileLabs": {
+    "slug": "habilelabs",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=HabileLabs%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=HabileLabs%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Siyanee Analytics": {
+    "slug": "siyanee-analytics",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Siyanee%20Analytics%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Siyanee%20Analytics%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Deqode": {
+    "slug": "deqode",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Deqode%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Deqode%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Route Mobile Limited": {
+    "slug": "route-mobile",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Route%20Mobile%20Limited%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Route%20Mobile%20Limited%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Todaywalkin Com": {
+    "slug": "todaywalkin-com",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Todaywalkin%20Com%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Todaywalkin%20Com%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Caterpillar Inc.": {
+    "slug": "caterpillar",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Caterpillar%20Inc.%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Caterpillar%20Inc.%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Delta Technology Hub": {
+    "slug": "delta-technology-hub",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Delta%20Technology%20Hub%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Delta%20Technology%20Hub%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Live Connections": {
+    "slug": "live-connections",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Live%20Connections%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Live%20Connections%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "IIT Madras": {
+    "slug": "iit-madras",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=IIT%20Madras%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=IIT%20Madras%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Valiance Solutions": {
+    "slug": "valiance-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Valiance%20Solutions%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Valiance%20Solutions%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Avensys Consulting": {
+    "slug": "avensys-consulting",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Avensys%20Consulting%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Avensys%20Consulting%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Johnson Controls": {
+    "slug": "johnson-controls",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Johnson%20Controls%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Johnson%20Controls%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "CaliberFocus, Inc": {
+    "slug": "caliberfocus",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=CaliberFocus%2C%20Inc%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=CaliberFocus%2C%20Inc%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Wiglo": {
+    "slug": "wiglo",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Wiglo%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Wiglo%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Dautom": {
+    "slug": "dautom",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Dautom%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Dautom%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Par Marketing": {
+    "slug": "par-marketing",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Par%20Marketing%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Par%20Marketing%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Twidpay": {
+    "slug": "twidpay",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Twidpay%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Twidpay%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "NeuralDynamix": {
+    "slug": "neuraldynamix",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=NeuralDynamix%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=NeuralDynamix%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "InfoCepts": {
+    "slug": "infocepts",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=InfoCepts%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=InfoCepts%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Crossing Hurdles": {
+    "slug": "crossing-hurdles",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Crossing%20Hurdles%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Crossing%20Hurdles%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "guardex.ai": {
+    "slug": "guardex-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=guardex.ai%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=guardex.ai%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "MathWorks": {
+    "slug": "mathworks",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=MathWorks%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=MathWorks%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "IQVIA": {
+    "slug": "iqvia",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=IQVIA%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=IQVIA%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Ema": {
+    "slug": "ema",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Ema%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Ema%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Krunalkumar Shah": {
+    "slug": "krunalkumar-shah",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Krunalkumar%20Shah%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Krunalkumar%20Shah%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Ternuvo AI": {
+    "slug": "ternuvo-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Ternuvo%20AI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Ternuvo%20AI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Jobgether": {
+    "slug": "jobgether",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Jobgether%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Jobgether%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Siemens Gamesa": {
+    "slug": "siemens-gamesa",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Siemens%20Gamesa%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Siemens%20Gamesa%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Arjuna Space AI India": {
+    "slug": "arjuna-space-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Arjuna%20Space%20AI%20India%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Arjuna%20Space%20AI%20India%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Ivy Professional School": {
+    "slug": "ivy-professional-school",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Ivy%20Professional%20School%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Ivy%20Professional%20School%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "SHEEPS": {
+    "slug": "sheeps",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=SHEEPS%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=SHEEPS%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "ZS": {
+    "slug": "zs",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=ZS%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=ZS%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Imarticus Learning": {
+    "slug": "imarticus-learning",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Imarticus%20Learning%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Imarticus%20Learning%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Proxgy": {
+    "slug": "proxgy",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Proxgy%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Proxgy%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Creuto": {
+    "slug": "creuto",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Creuto%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Creuto%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "NAYAN": {
+    "slug": "nayan",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=NAYAN%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=NAYAN%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "SR Edu Technologies": {
+    "slug": "sr-edu-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=SR%20Edu%20Technologies%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=SR%20Edu%20Technologies%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "AlienHouse Networks": {
+    "slug": "alienhouse-networks",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=AlienHouse%20Networks%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=AlienHouse%20Networks%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "StatusNeo": {
+    "slug": "statusneo",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=StatusNeo%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=StatusNeo%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "BE WELL HOSPITALS": {
+    "slug": "be-well-hospitals",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=BE%20WELL%20HOSPITALS%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=BE%20WELL%20HOSPITALS%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "DoorDash": {
+    "slug": "doordash",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=DoorDash%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=DoorDash%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "HRM Counsel": {
+    "slug": "hrm-counsel",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=HRM%20Counsel%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=HRM%20Counsel%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "PRONATIVE AI": {
+    "slug": "pronative-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=PRONATIVE%20AI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=PRONATIVE%20AI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "InovarTech": {
+    "slug": "inovartech",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=InovarTech%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=InovarTech%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "OSSTAP": {
+    "slug": "osstap",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=OSSTAP%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=OSSTAP%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Innodata Inc.": {
+    "slug": "innodata",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Innodata%20Inc.%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Innodata%20Inc.%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Brose Group": {
+    "slug": "brose-group",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Brose%20Group%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Brose%20Group%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "ULOOK": {
+    "slug": "ulook",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=ULOOK%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=ULOOK%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Fyule": {
+    "slug": "fyule",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Fyule%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Fyule%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Mstack AI": {
+    "slug": "mstack-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Mstack%20AI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Mstack%20AI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Zoffer": {
+    "slug": "zoffer",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Zoffer%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Zoffer%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "iunera GmbH & Co. KG.": {
+    "slug": "iunera-gmbh-and-co-kg",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=iunera%20GmbH%20%26%20Co.%20KG.%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=iunera%20GmbH%20%26%20Co.%20KG.%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "weguide technologies": {
+    "slug": "weguide-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=weguide%20technologies%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=weguide%20technologies%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Celebal Technologies": {
+    "slug": "celebal-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Celebal%20Technologies%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Celebal%20Technologies%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "TaskVerse": {
+    "slug": "taskverse",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=TaskVerse%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=TaskVerse%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Circular Carbon Technologies": {
+    "slug": "circular-carbon-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Circular%20Carbon%20Technologies%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Circular%20Carbon%20Technologies%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Acrifab Group of Companies": {
+    "slug": "acrifab-group-of-companies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Acrifab%20Group%20of%20Companies%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Acrifab%20Group%20of%20Companies%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Origin": {
+    "slug": "origin",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Origin%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Origin%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Human and Emotion Learning": {
+    "slug": "human-and-emotion-learning",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Human%20and%20Emotion%20Learning%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Human%20and%20Emotion%20Learning%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Difinity Digital": {
+    "slug": "difinity-digital",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Difinity%20Digital%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Difinity%20Digital%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Vi-Scan Diagnostics": {
+    "slug": "vi-scan-diagnostics",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Vi-Scan%20Diagnostics%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Vi-Scan%20Diagnostics%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Zenith Consultants": {
+    "slug": "zenith-consultants",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Zenith%20Consultants%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Zenith%20Consultants%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "WebBoost Solutions by UM": {
+    "slug": "webboost-solutions-by-um",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=WebBoost%20Solutions%20by%20UM%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=WebBoost%20Solutions%20by%20UM%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "VarnueAI Business Solutions Private Limited": {
+    "slug": "varnueai-business-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=VarnueAI%20Business%20Solutions%20Private%20Limited%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=VarnueAI%20Business%20Solutions%20Private%20Limited%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Ubisoft India": {
+    "slug": "ubisoft",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Ubisoft%20India%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Ubisoft%20India%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Eternal Robotics": {
+    "slug": "eternal-robotics",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Eternal%20Robotics%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Eternal%20Robotics%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Augle AI": {
+    "slug": "augle-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Augle%20AI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Augle%20AI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Alignerr": {
+    "slug": "alignerr",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Alignerr%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Alignerr%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Optum India": {
+    "slug": "optum",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Optum%20India%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Optum%20India%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "SkyTrainings": {
+    "slug": "skytrainings",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=SkyTrainings%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=SkyTrainings%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Smart Node": {
+    "slug": "smart-node",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Smart%20Node%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Smart%20Node%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "internmo": {
+    "slug": "internmo",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=internmo%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=internmo%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Prodigal": {
+    "slug": "prodigal",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Prodigal%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Prodigal%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "placeholderworks": {
+    "slug": "placeholderworks",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=placeholderworks%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=placeholderworks%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Scoutit": {
+    "slug": "scoutit",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Scoutit%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Scoutit%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Mantras2success Consultants": {
+    "slug": "mantras2success-consultants",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Mantras2success%20Consultants%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Mantras2success%20Consultants%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Architanz Technologies Private Limited": {
+    "slug": "architanz-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Architanz%20Technologies%20Private%20Limited%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Architanz%20Technologies%20Private%20Limited%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Dimensionless Technologies": {
+    "slug": "dimensionless-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Dimensionless%20Technologies%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Dimensionless%20Technologies%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Airtel Africa": {
+    "slug": "airtel-africa",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Airtel%20Africa%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Airtel%20Africa%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "BT Group": {
+    "slug": "bt-group",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=BT%20Group%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=BT%20Group%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Sathi Planners": {
+    "slug": "sathi-planners",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Sathi%20Planners%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Sathi%20Planners%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "GE Vernova": {
+    "slug": "ge-vernova",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=GE%20Vernova%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=GE%20Vernova%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Kaia AI": {
+    "slug": "kaia-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Kaia%20AI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Kaia%20AI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Medline": {
+    "slug": "medline",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Medline%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Medline%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Innomax IT Solutions": {
+    "slug": "innomax-it-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Innomax%20IT%20Solutions%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Innomax%20IT%20Solutions%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "The Wells Fargo Foundation": {
+    "slug": "the-wells-fargo-foundation",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=The%20Wells%20Fargo%20Foundation%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=The%20Wells%20Fargo%20Foundation%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "CPA-DMV": {
+    "slug": "cpa-dmv",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=CPA-DMV%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=CPA-DMV%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "ETIOT INNOVATIONS PVT. LTD.": {
+    "slug": "etiot-innovations",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=ETIOT%20INNOVATIONS%20PVT.%20LTD.%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=ETIOT%20INNOVATIONS%20PVT.%20LTD.%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Capla GmbH": {
+    "slug": "capla-gmbh",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Capla%20GmbH%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Capla%20GmbH%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Questhiring": {
+    "slug": "questhiring",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Questhiring%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Questhiring%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "SoftwareBrio": {
+    "slug": "softwarebrio",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=SoftwareBrio%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=SoftwareBrio%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Seetharam Tech Services": {
+    "slug": "seetharam-tech-services",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Seetharam%20Tech%20Services%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Seetharam%20Tech%20Services%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Horizon17 Technology and Sustainability Pvt Ltd": {
+    "slug": "horizon17-technology-and-sustainability",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Horizon17%20Technology%20and%20Sustainability%20Pvt%20Ltd%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Horizon17%20Technology%20and%20Sustainability%20Pvt%20Ltd%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Devryxa": {
+    "slug": "devryxa",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Devryxa%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Devryxa%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Founding Teams": {
+    "slug": "founding-teams",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Founding%20Teams%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Founding%20Teams%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "CyberCure": {
+    "slug": "cybercure",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=CyberCure%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=CyberCure%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Anuj Gope": {
+    "slug": "anuj-gope",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Anuj%20Gope%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Anuj%20Gope%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Scalio": {
+    "slug": "scalio",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Scalio%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Scalio%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "ExpertsPro": {
+    "slug": "expertspro",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=ExpertsPro%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=ExpertsPro%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Kavach X": {
+    "slug": "kavach-x",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Kavach%20X%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Kavach%20X%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Expleo Group": {
+    "slug": "expleo-group",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Expleo%20Group%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Expleo%20Group%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "WeIntern": {
+    "slug": "weintern",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=WeIntern%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=WeIntern%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Anantyatechlabs": {
+    "slug": "anantyatechlabs",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Anantyatechlabs%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Anantyatechlabs%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Hibilter IT Systems Pvt Ltd": {
+    "slug": "hibilter-it-systems",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Hibilter%20IT%20Systems%20Pvt%20Ltd%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Hibilter%20IT%20Systems%20Pvt%20Ltd%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Indian Institute of Technology Patna": {
+    "slug": "indian-institute-of-technology-patna",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Indian%20Institute%20of%20Technology%20Patna%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Indian%20Institute%20of%20Technology%20Patna%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Antropi Robotics (YC F26)": {
+    "slug": "antropi-robotics",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Antropi%20Robotics%20%28YC%20F26%29%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Antropi%20Robotics%20%28YC%20F26%29%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Digital Web Solutions": {
+    "slug": "digital-web-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Digital%20Web%20Solutions%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Digital%20Web%20Solutions%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Anudip Foundation": {
+    "slug": "anudip-foundation",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Anudip%20Foundation%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Anudip%20Foundation%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Ometaura AI": {
+    "slug": "ometaura-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Ometaura%20AI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Ometaura%20AI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Barri Financial Group": {
+    "slug": "barri-financial-group",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Barri%20Financial%20Group%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Barri%20Financial%20Group%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "mjc globaltech": {
+    "slug": "mjc-globaltech",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=mjc%20globaltech%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=mjc%20globaltech%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Fx31 Labs": {
+    "slug": "fx31-labs",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Fx31%20Labs%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Fx31%20Labs%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "CodeSoul Labs": {
+    "slug": "codesoul-labs",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=CodeSoul%20Labs%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=CodeSoul%20Labs%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Electronic Arts (EA)": {
+    "slug": "electronic-arts",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Electronic%20Arts%20%28EA%29%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Electronic%20Arts%20%28EA%29%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Thomson Reuters": {
+    "slug": "thomson-reuters",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Thomson%20Reuters%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Thomson%20Reuters%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Core CarbonX Solutions Pvt Ltd": {
+    "slug": "core-carbonx-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Core%20CarbonX%20Solutions%20Pvt%20Ltd%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Core%20CarbonX%20Solutions%20Pvt%20Ltd%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "E-GMAT": {
+    "slug": "e-gmat",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=E-GMAT%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=E-GMAT%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "XenonStack Moments": {
+    "slug": "xenonstack-moments",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=XenonStack%20Moments%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=XenonStack%20Moments%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Aon": {
+    "slug": "aon",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Aon%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Aon%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Dexter's Tech": {
+    "slug": "dexter-s-tech",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Dexter%27s%20Tech%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Dexter%27s%20Tech%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Yulu": {
+    "slug": "yulu",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Yulu%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Yulu%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Alchi Design Studio": {
+    "slug": "alchi-design-studio",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Alchi%20Design%20Studio%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Alchi%20Design%20Studio%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "SkillNexGen": {
+    "slug": "skillnexgen",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=SkillNexGen%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=SkillNexGen%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "PwC India": {
+    "slug": "pwc",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=PwC%20India%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=PwC%20India%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Deutsche Bank": {
+    "slug": "deutsche-bank",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Deutsche%20Bank%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Deutsche%20Bank%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Applied Generative Solutions": {
+    "slug": "applied-generative-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Applied%20Generative%20Solutions%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Applied%20Generative%20Solutions%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "viraaj hr solutions private limited": {
+    "slug": "viraaj-hr-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=viraaj%20hr%20solutions%20private%20limited%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=viraaj%20hr%20solutions%20private%20limited%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Tripbreak": {
+    "slug": "tripbreak",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Tripbreak%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Tripbreak%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Orvera AI": {
+    "slug": "orvera-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Orvera%20AI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Orvera%20AI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "TE Connectivity": {
+    "slug": "te-connectivity",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=TE%20Connectivity%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=TE%20Connectivity%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Darukaa Esg Tech": {
+    "slug": "darukaa-esg-tech",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Darukaa%20Esg%20Tech%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Darukaa%20Esg%20Tech%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Stealth Indian Startup": {
+    "slug": "stealth-indian-startup",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Stealth%20Indian%20Startup%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Stealth%20Indian%20Startup%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "aiqon": {
+    "slug": "aiqon",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=aiqon%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=aiqon%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "MinebeaMitsumi Technology Center India": {
+    "slug": "minebeamitsumi-technology-center",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=MinebeaMitsumi%20Technology%20Center%20India%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=MinebeaMitsumi%20Technology%20Center%20India%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "INFINITY ASSURANCE SOLUTIONS PRIVATE LIMITED": {
+    "slug": "infinity-assurance-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=INFINITY%20ASSURANCE%20SOLUTIONS%20PRIVATE%20LIMITED%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=INFINITY%20ASSURANCE%20SOLUTIONS%20PRIVATE%20LIMITED%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "EXCELPTP": {
+    "slug": "excelptp",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=EXCELPTP%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=EXCELPTP%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "RedBus": {
+    "slug": "redbus",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=RedBus%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=RedBus%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Nineleaps": {
+    "slug": "nineleaps",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Nineleaps%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Nineleaps%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Sftwtrs.ai": {
+    "slug": "sftwtrs-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Sftwtrs.ai%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Sftwtrs.ai%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "TECODEX SOLUTIONS": {
+    "slug": "tecodex-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=TECODEX%20SOLUTIONS%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=TECODEX%20SOLUTIONS%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Flex": {
+    "slug": "flex",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Flex%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Flex%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Amazon": {
+    "slug": "amazon",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Amazon%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Amazon%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "City Imaging and Clinical Labs": {
+    "slug": "city-imaging-and-clinical-labs",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=City%20Imaging%20and%20Clinical%20Labs%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=City%20Imaging%20and%20Clinical%20Labs%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Hitachi Digital Services": {
+    "slug": "hitachi-digital-services",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Hitachi%20Digital%20Services%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Hitachi%20Digital%20Services%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "MyRemoteTeam Inc": {
+    "slug": "myremoteteam",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=MyRemoteTeam%20Inc%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=MyRemoteTeam%20Inc%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "HERE Technologies": {
+    "slug": "here-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=HERE%20Technologies%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=HERE%20Technologies%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "iZOOlogic": {
+    "slug": "izoologic",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=iZOOlogic%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=iZOOlogic%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "A Client Of Neerinfo Solutions": {
+    "slug": "a-client-of-neerinfo-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=A%20Client%20Of%20Neerinfo%20Solutions%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=A%20Client%20Of%20Neerinfo%20Solutions%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Artech L.L.C.": {
+    "slug": "artech-l-l-c",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Artech%20L.L.C.%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Artech%20L.L.C.%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Barclays": {
+    "slug": "barclays",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Barclays%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Barclays%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Client": {
+    "slug": "client",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Client%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Client%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Learn & Build AI (One Algo)": {
+    "slug": "learn-and-build-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Learn%20%26%20Build%20AI%20%28One%20Algo%29%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Learn%20%26%20Build%20AI%20%28One%20Algo%29%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "yminds.ai": {
+    "slug": "yminds-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=yminds.ai%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=yminds.ai%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "brainwave nextgen technologies": {
+    "slug": "brainwave-nextgen-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=brainwave%20nextgen%20technologies%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=brainwave%20nextgen%20technologies%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Sid&co": {
+    "slug": "sidandco",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Sid%26co%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Sid%26co%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Intozi": {
+    "slug": "intozi",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Intozi%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Intozi%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Unibots": {
+    "slug": "unibots",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Unibots%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Unibots%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Data Eminence": {
+    "slug": "data-eminence",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Data%20Eminence%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Data%20Eminence%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "AU Small Finance Bank": {
+    "slug": "au-small-finance-bank",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=AU%20Small%20Finance%20Bank%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=AU%20Small%20Finance%20Bank%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "LogicMonitor": {
+    "slug": "logicmonitor",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=LogicMonitor%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=LogicMonitor%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Pragyaa": {
+    "slug": "pragyaa",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Pragyaa%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Pragyaa%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Zensar Technologies": {
+    "slug": "zensar-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Zensar%20Technologies%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Zensar%20Technologies%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Siemens Energy": {
+    "slug": "siemens-energy",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Siemens%20Energy%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Siemens%20Energy%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Jeena Sikho Lifecare Limited": {
+    "slug": "jeena-sikho-lifecare",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Jeena%20Sikho%20Lifecare%20Limited%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Jeena%20Sikho%20Lifecare%20Limited%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Ira Technologies India Pvt. Ltd.": {
+    "slug": "ira-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Ira%20Technologies%20India%20Pvt.%20Ltd.%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Ira%20Technologies%20India%20Pvt.%20Ltd.%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Invenio": {
+    "slug": "invenio",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Invenio%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Invenio%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Infilect": {
+    "slug": "infilect",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Infilect%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Infilect%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Trizen Ai": {
+    "slug": "trizen-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Trizen%20Ai%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Trizen%20Ai%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "JMAN Group": {
+    "slug": "jman-group",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=JMAN%20Group%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=JMAN%20Group%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Citi": {
+    "slug": "citi",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Citi%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Citi%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "The Affordable Organic Store": {
+    "slug": "the-affordable-organic-store",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=The%20Affordable%20Organic%20Store%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=The%20Affordable%20Organic%20Store%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "V2Soft": {
+    "slug": "v2soft",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=V2Soft%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=V2Soft%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "TELUS International AI Inc.": {
+    "slug": "telus-international-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=TELUS%20International%20AI%20Inc.%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=TELUS%20International%20AI%20Inc.%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Norstella": {
+    "slug": "norstella",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Norstella%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Norstella%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Intuitive Research and Development Pvt Ltd (IRDPL)": {
+    "slug": "intuitive-research-and-development",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Intuitive%20Research%20and%20Development%20Pvt%20Ltd%20%28IRDPL%29%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Intuitive%20Research%20and%20Development%20Pvt%20Ltd%20%28IRDPL%29%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Star Software": {
+    "slug": "star-software",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Star%20Software%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Star%20Software%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "AI Standards inc": {
+    "slug": "ai-standards",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=AI%20Standards%20inc%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=AI%20Standards%20inc%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Ashoka University": {
+    "slug": "ashoka-university",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Ashoka%20University%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Ashoka%20University%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "ClearML": {
+    "slug": "clearml",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=ClearML%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=ClearML%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Mindsprint": {
+    "slug": "mindsprint",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Mindsprint%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Mindsprint%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Skillzenloop": {
+    "slug": "skillzenloop",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Skillzenloop%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Skillzenloop%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "AjnaLens": {
+    "slug": "ajnalens",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=AjnaLens%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=AjnaLens%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "IBM": {
+    "slug": "ibm",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=IBM%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=IBM%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "AiLogic Neural Network Pvt Ltd": {
+    "slug": "ailogic-neural-network",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=AiLogic%20Neural%20Network%20Pvt%20Ltd%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=AiLogic%20Neural%20Network%20Pvt%20Ltd%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Enterprises Digital Health AI Cloud": {
+    "slug": "enterprises-digital-health-ai-cloud",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Enterprises%20Digital%20Health%20AI%20Cloud%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Enterprises%20Digital%20Health%20AI%20Cloud%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Growify Digital": {
+    "slug": "growify-digital",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Growify%20Digital%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Growify%20Digital%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "ATHWARTS": {
+    "slug": "athwarts",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=ATHWARTS%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=ATHWARTS%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Teamware Solutions": {
+    "slug": "teamware-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Teamware%20Solutions%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Teamware%20Solutions%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Talview": {
+    "slug": "talview",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Talview%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Talview%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Crossing Infotech": {
+    "slug": "crossing-infotech",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Crossing%20Infotech%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Crossing%20Infotech%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Katomaran": {
+    "slug": "katomaran",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Katomaran%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Katomaran%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Thales": {
+    "slug": "thales",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Thales%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Thales%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "United Airlines India Knowledge Center": {
+    "slug": "united-airlines-knowledge-center",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=United%20Airlines%20India%20Knowledge%20Center%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=United%20Airlines%20India%20Knowledge%20Center%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Aptos": {
+    "slug": "aptos",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Aptos%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Aptos%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Hrzworkz Private Limited(HERTZWORKZ)": {
+    "slug": "hrzworkz",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Hrzworkz%20Private%20Limited%28HERTZWORKZ%29%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Hrzworkz%20Private%20Limited%28HERTZWORKZ%29%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "UpGrad": {
+    "slug": "upgrad",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=UpGrad%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=UpGrad%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "RAOS INFOSOFT JOIN PRIVATE LIMITED": {
+    "slug": "raos-infosoft-join",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=RAOS%20INFOSOFT%20JOIN%20PRIVATE%20LIMITED%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=RAOS%20INFOSOFT%20JOIN%20PRIVATE%20LIMITED%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Big Bang Boom Solutions Private Limited": {
+    "slug": "big-bang-boom-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Big%20Bang%20Boom%20Solutions%20Private%20Limited%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Big%20Bang%20Boom%20Solutions%20Private%20Limited%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Sankhya Lekha": {
+    "slug": "sankhya-lekha",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Sankhya%20Lekha%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Sankhya%20Lekha%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "BrightCHAMPS": {
+    "slug": "brightchamps",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=BrightCHAMPS%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=BrightCHAMPS%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Crimson Interactive": {
+    "slug": "crimson-interactive",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Crimson%20Interactive%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Crimson%20Interactive%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "PARK Management Consultancy": {
+    "slug": "park-management-consultancy",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=PARK%20Management%20Consultancy%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=PARK%20Management%20Consultancy%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Eucloid Data Solutions": {
+    "slug": "eucloid-data-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Eucloid%20Data%20Solutions%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Eucloid%20Data%20Solutions%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Antrino Labs": {
+    "slug": "antrino-labs",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Antrino%20Labs%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Antrino%20Labs%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "9th Direction Technology Solutions": {
+    "slug": "9th-direction-technology-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=9th%20Direction%20Technology%20Solutions%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=9th%20Direction%20Technology%20Solutions%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Autom8AI": {
+    "slug": "autom8ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Autom8AI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Autom8AI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Quik Hire Staffing": {
+    "slug": "quik-hire-staffing",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Quik%20Hire%20Staffing%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Quik%20Hire%20Staffing%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Data Nexus AI": {
+    "slug": "data-nexus-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Data%20Nexus%20AI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Data%20Nexus%20AI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Netrolynx AI": {
+    "slug": "netrolynx-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Netrolynx%20AI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Netrolynx%20AI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Scichip Robotics Private Limited": {
+    "slug": "scichip-robotics",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Scichip%20Robotics%20Private%20Limited%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Scichip%20Robotics%20Private%20Limited%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Zyoin Group": {
+    "slug": "zyoin-group",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Zyoin%20Group%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Zyoin%20Group%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Amrita Vishwa Vidyapeetham": {
+    "slug": "amrita-vishwa-vidyapeetham",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Amrita%20Vishwa%20Vidyapeetham%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Amrita%20Vishwa%20Vidyapeetham%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Zenithindia": {
+    "slug": "zenithindia",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Zenithindia%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Zenithindia%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Avcorp Industries": {
+    "slug": "avcorp-industries",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Avcorp%20Industries%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Avcorp%20Industries%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Judge India Solutions": {
+    "slug": "judge-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Judge%20India%20Solutions%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Judge%20India%20Solutions%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Digitals AI": {
+    "slug": "digitals-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Digitals%20AI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Digitals%20AI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Boeing": {
+    "slug": "boeing",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Boeing%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Boeing%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Jarvislabsai": {
+    "slug": "jarvislabsai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Jarvislabsai%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Jarvislabsai%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Cognizant Consulting": {
+    "slug": "cognizant-consulting",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Cognizant%20Consulting%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Cognizant%20Consulting%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Trinity Life Sciences": {
+    "slug": "trinity-life-sciences",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Trinity%20Life%20Sciences%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Trinity%20Life%20Sciences%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "DataVedanta Technologies": {
+    "slug": "datavedanta-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=DataVedanta%20Technologies%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=DataVedanta%20Technologies%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Personaas AI": {
+    "slug": "personaas-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Personaas%20AI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Personaas%20AI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "FLP LABS": {
+    "slug": "flp-labs",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=FLP%20LABS%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=FLP%20LABS%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Norlox Solutions Pvt. Ltd.": {
+    "slug": "norlox-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Norlox%20Solutions%20Pvt.%20Ltd.%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Norlox%20Solutions%20Pvt.%20Ltd.%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Astr Defence": {
+    "slug": "astr-defence",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Astr%20Defence%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Astr%20Defence%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Aenrox Engineering": {
+    "slug": "aenrox-engineering",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Aenrox%20Engineering%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Aenrox%20Engineering%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "JobTrade": {
+    "slug": "jobtrade",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=JobTrade%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=JobTrade%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Criyx": {
+    "slug": "criyx",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Criyx%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Criyx%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Engineer Sahab Education": {
+    "slug": "engineer-sahab-education",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Engineer%20Sahab%20Education%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Engineer%20Sahab%20Education%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "xiarch bharat": {
+    "slug": "xiarch-bharat",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=xiarch%20bharat%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=xiarch%20bharat%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Trusys": {
+    "slug": "trusys",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Trusys%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Trusys%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Auxo AI": {
+    "slug": "auxo-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Auxo%20AI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Auxo%20AI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "botsinbusiness": {
+    "slug": "botsinbusiness",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=botsinbusiness%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=botsinbusiness%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Actowiz Solutions": {
+    "slug": "actowiz-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Actowiz%20Solutions%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Actowiz%20Solutions%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "OptikPrecision": {
+    "slug": "optikprecision",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=OptikPrecision%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=OptikPrecision%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Universal Robots": {
+    "slug": "universal-robots",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Universal%20Robots%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Universal%20Robots%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "PwC Acceleration Center India": {
+    "slug": "pwc-acceleration-center",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=PwC%20Acceleration%20Center%20India%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=PwC%20Acceleration%20Center%20India%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "UM IT PRIVATE LIMITED": {
+    "slug": "um-it",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=UM%20IT%20PRIVATE%20LIMITED%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=UM%20IT%20PRIVATE%20LIMITED%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Gokishi Sportzzbook Private Limited": {
+    "slug": "gokishi-sportzzbook",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Gokishi%20Sportzzbook%20Private%20Limited%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Gokishi%20Sportzzbook%20Private%20Limited%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "UST": {
+    "slug": "ust",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=UST%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=UST%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "ScaleWave": {
+    "slug": "scalewave",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=ScaleWave%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=ScaleWave%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Indian Institute of Technology, Bombay": {
+    "slug": "indian-institute-of-technology-bombay",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Indian%20Institute%20of%20Technology%2C%20Bombay%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Indian%20Institute%20of%20Technology%2C%20Bombay%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Spanidea": {
+    "slug": "spanidea",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Spanidea%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Spanidea%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Indian Institute of Technology Bhubaneswar": {
+    "slug": "indian-institute-of-technology-bhubaneswar",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Indian%20Institute%20of%20Technology%20Bhubaneswar%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Indian%20Institute%20of%20Technology%20Bhubaneswar%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Ayurveda House Private Limited": {
+    "slug": "ayurveda-house",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Ayurveda%20House%20Private%20Limited%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Ayurveda%20House%20Private%20Limited%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Robert Bosch": {
+    "slug": "robert-bosch",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Robert%20Bosch%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Robert%20Bosch%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "CodeRound AI": {
+    "slug": "coderound-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=CodeRound%20AI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=CodeRound%20AI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "WorkElate": {
+    "slug": "workelate",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=WorkElate%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=WorkElate%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "MindBrain": {
+    "slug": "mindbrain",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=MindBrain%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=MindBrain%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Mission 2030 Aatmnirbhar Bharat": {
+    "slug": "mission-2030-aatmnirbhar-bharat",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Mission%202030%20Aatmnirbhar%20Bharat%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Mission%202030%20Aatmnirbhar%20Bharat%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Fynd": {
+    "slug": "fynd",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Fynd%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Fynd%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Halcer": {
+    "slug": "halcer",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Halcer%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Halcer%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "TriNet": {
+    "slug": "trinet",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=TriNet%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=TriNet%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Nexal IIT": {
+    "slug": "nexal-iit",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Nexal%20IIT%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Nexal%20IIT%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Inspire Infosol Pvt Ltd. India": {
+    "slug": "inspire-infosol",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Inspire%20Infosol%20Pvt%20Ltd.%20India%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Inspire%20Infosol%20Pvt%20Ltd.%20India%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "People Prime Worldwide": {
+    "slug": "people-prime-worldwide",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=People%20Prime%20Worldwide%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=People%20Prime%20Worldwide%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Accenture in India": {
+    "slug": "accenture-in",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Accenture%20in%20India%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Accenture%20in%20India%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Jagdushah Technologies": {
+    "slug": "jagdushah-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Jagdushah%20Technologies%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Jagdushah%20Technologies%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Tipstat": {
+    "slug": "tipstat",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Tipstat%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Tipstat%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "DwarfEye Labs": {
+    "slug": "dwarfeye-labs",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=DwarfEye%20Labs%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=DwarfEye%20Labs%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "NXP Semiconductors": {
+    "slug": "nxp-semiconductors",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=NXP%20Semiconductors%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=NXP%20Semiconductors%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Think Barter Network": {
+    "slug": "think-barter-network",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Think%20Barter%20Network%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Think%20Barter%20Network%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Thales Group": {
+    "slug": "thales-group",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Thales%20Group%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Thales%20Group%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Bain & Company": {
+    "slug": "bain-and-company",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Bain%20%26%20Company%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Bain%20%26%20Company%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Husky Technologies": {
+    "slug": "husky-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Husky%20Technologies%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Husky%20Technologies%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "SKXYWTF": {
+    "slug": "skxywtf",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=SKXYWTF%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=SKXYWTF%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "SoftSensor.ai": {
+    "slug": "softsensor-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=SoftSensor.ai%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=SoftSensor.ai%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Storebox": {
+    "slug": "storebox",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Storebox%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Storebox%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "synthires": {
+    "slug": "synthires",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=synthires%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=synthires%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "INTTRVU.AI": {
+    "slug": "inttrvu-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=INTTRVU.AI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=INTTRVU.AI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Warewe Consultancy Private Limited": {
+    "slug": "warewe-consultancy",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Warewe%20Consultancy%20Private%20Limited%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Warewe%20Consultancy%20Private%20Limited%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Emagesoft Pvt Ltd": {
+    "slug": "emagesoft",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Emagesoft%20Pvt%20Ltd%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Emagesoft%20Pvt%20Ltd%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Synthires": {
+    "slug": "synthires",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Synthires%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Synthires%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Ecolab": {
+    "slug": "ecolab",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Ecolab%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Ecolab%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Tavant": {
+    "slug": "tavant",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Tavant%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Tavant%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "AI Job Fever": {
+    "slug": "ai-job-fever",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=AI%20Job%20Fever%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=AI%20Job%20Fever%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "EFFULGENT INC": {
+    "slug": "effulgent",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=EFFULGENT%20INC%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=EFFULGENT%20INC%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "neurogent.ai": {
+    "slug": "neurogent-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=neurogent.ai%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=neurogent.ai%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "VBeyond Corporation": {
+    "slug": "vbeyond-corporation",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=VBeyond%20Corporation%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=VBeyond%20Corporation%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "SkyMul": {
+    "slug": "skymul",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=SkyMul%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=SkyMul%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Kloth": {
+    "slug": "kloth",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Kloth%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Kloth%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "CareerXperts Consulting": {
+    "slug": "careerxperts-consulting",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=CareerXperts%20Consulting%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=CareerXperts%20Consulting%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "HYrEzy Tech Solutions": {
+    "slug": "hyrezy-tech-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=HYrEzy%20Tech%20Solutions%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=HYrEzy%20Tech%20Solutions%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Jobaaj com": {
+    "slug": "jobaaj-com",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Jobaaj%20com%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Jobaaj%20com%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "alignerr": {
+    "slug": "alignerr",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=alignerr%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=alignerr%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "SecNinjaz Technologies LLP": {
+    "slug": "secninjaz-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=SecNinjaz%20Technologies%20LLP%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=SecNinjaz%20Technologies%20LLP%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Brandshark": {
+    "slug": "brandshark",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Brandshark%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Brandshark%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "KPMG India": {
+    "slug": "kpmg",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=KPMG%20India%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=KPMG%20India%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Recro": {
+    "slug": "recro",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Recro%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Recro%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Gopal K. Saxena Center for AI Research (GSCAIR)": {
+    "slug": "gopal-k-saxena-center-for-ai-research",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Gopal%20K.%20Saxena%20Center%20for%20AI%20Research%20%28GSCAIR%29%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Gopal%20K.%20Saxena%20Center%20for%20AI%20Research%20%28GSCAIR%29%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Adobe": {
+    "slug": "adobe",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Adobe%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Adobe%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "KEYWORDS STUDIOS": {
+    "slug": "keywords-studios",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=KEYWORDS%20STUDIOS%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=KEYWORDS%20STUDIOS%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Plasticure Private Limited": {
+    "slug": "plasticure",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Plasticure%20Private%20Limited%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Plasticure%20Private%20Limited%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Zensar": {
+    "slug": "zensar",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Zensar%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Zensar%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "GoodSpace AI": {
+    "slug": "goodspace-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=GoodSpace%20AI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=GoodSpace%20AI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Amgen": {
+    "slug": "amgen",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Amgen%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Amgen%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Trailytics AI": {
+    "slug": "trailytics-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Trailytics%20AI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Trailytics%20AI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Bootcoding": {
+    "slug": "bootcoding",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Bootcoding%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Bootcoding%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Zyukti Capital": {
+    "slug": "zyukti-capital",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Zyukti%20Capital%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Zyukti%20Capital%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Deloitte": {
+    "slug": "deloitte",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Deloitte%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Deloitte%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Sundew": {
+    "slug": "sundew",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Sundew%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Sundew%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Unified Mentor Private Limited": {
+    "slug": "unified-mentor",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Unified%20Mentor%20Private%20Limited%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Unified%20Mentor%20Private%20Limited%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Codexaon": {
+    "slug": "codexaon",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Codexaon%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Codexaon%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Kapxha Dynamics": {
+    "slug": "kapxha-dynamics",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Kapxha%20Dynamics%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Kapxha%20Dynamics%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Ar Tech Solutions Ai": {
+    "slug": "ar-tech-solutions-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Ar%20Tech%20Solutions%20Ai%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Ar%20Tech%20Solutions%20Ai%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Gartner": {
+    "slug": "gartner",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Gartner%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Gartner%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Studio 51": {
+    "slug": "studio-51",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Studio%2051%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Studio%2051%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Hewlett Packard Enterprise": {
+    "slug": "hewlett-packard-enterprise",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Hewlett%20Packard%20Enterprise%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Hewlett%20Packard%20Enterprise%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Geo Concept Private Limited": {
+    "slug": "geo-concept",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Geo%20Concept%20Private%20Limited%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Geo%20Concept%20Private%20Limited%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Larsen & Toubro": {
+    "slug": "larsen-and-toubro",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Larsen%20%26%20Toubro%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Larsen%20%26%20Toubro%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "HOPS HEALTHCARE": {
+    "slug": "hops-healthcare",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=HOPS%20HEALTHCARE%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=HOPS%20HEALTHCARE%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "IZI": {
+    "slug": "izi",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=IZI%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=IZI%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Altraize": {
+    "slug": "altraize",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Altraize%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Altraize%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Avahi": {
+    "slug": "avahi",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Avahi%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Avahi%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "RNP Tech": {
+    "slug": "rnp-tech",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=RNP%20Tech%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=RNP%20Tech%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "ATEAM SOFT SOLUTIONS": {
+    "slug": "ateam-soft-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=ATEAM%20SOFT%20SOLUTIONS%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=ATEAM%20SOFT%20SOLUTIONS%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Trivine Technology Solutions LLC": {
+    "slug": "trivine-technology-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Trivine%20Technology%20Solutions%20LLC%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Trivine%20Technology%20Solutions%20LLC%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "QuickHyre": {
+    "slug": "quickhyre",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=QuickHyre%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=QuickHyre%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Muks Robotics \u2013 The Humanoid Company": {
+    "slug": "muks-robotics-the-humanoid-company",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Muks%20Robotics%20%E2%80%93%20The%20Humanoid%20Company%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Muks%20Robotics%20%E2%80%93%20The%20Humanoid%20Company%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Nextiva": {
+    "slug": "nextiva",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Nextiva%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Nextiva%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Techvruk": {
+    "slug": "techvruk",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Techvruk%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Techvruk%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "recrew ai": {
+    "slug": "recrew-ai",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=recrew%20ai%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=recrew%20ai%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Runmap Infotech Private Ltd.": {
+    "slug": "runmap-infotech-private",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Runmap%20Infotech%20Private%20Ltd.%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Runmap%20Infotech%20Private%20Ltd.%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Cyient": {
+    "slug": "cyient",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Cyient%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Cyient%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "ThotWeiler Advertising Private Limited": {
+    "slug": "thotweiler-advertising",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=ThotWeiler%20Advertising%20Private%20Limited%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=ThotWeiler%20Advertising%20Private%20Limited%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Infosys": {
+    "slug": "infosys",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Infosys%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Infosys%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Hiring Team": {
+    "slug": "hiring-team",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Hiring%20Team%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Hiring%20Team%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "SOLAIERA": {
+    "slug": "solaiera",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=SOLAIERA%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=SOLAIERA%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "StarZen": {
+    "slug": "starzen",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=StarZen%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=StarZen%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "iVoyant": {
+    "slug": "ivoyant",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=iVoyant%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=iVoyant%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Flipkart": {
+    "slug": "flipkart",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Flipkart%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Flipkart%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "quantanova technologies llp": {
+    "slug": "quantanova-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=quantanova%20technologies%20llp%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=quantanova%20technologies%20llp%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "CSK TECHNOLOGIES OPC PRIVATE LIMTED": {
+    "slug": "csk-technologies-opc-private-limted",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=CSK%20TECHNOLOGIES%20OPC%20PRIVATE%20LIMTED%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=CSK%20TECHNOLOGIES%20OPC%20PRIVATE%20LIMTED%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Plix": {
+    "slug": "plix",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Plix%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Plix%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Indian Banking Tech": {
+    "slug": "indian-banking-tech",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Indian%20Banking%20Tech%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Indian%20Banking%20Tech%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "NTT DATA, Inc.": {
+    "slug": "ntt-data",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=NTT%20DATA%2C%20Inc.%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=NTT%20DATA%2C%20Inc.%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "techolution": {
+    "slug": "techolution",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=techolution%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=techolution%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "nxtreasury": {
+    "slug": "nxtreasury",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=nxtreasury%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=nxtreasury%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "SKOOLLAGE": {
+    "slug": "skoollage",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=SKOOLLAGE%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=SKOOLLAGE%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Fractal": {
+    "slug": "fractal",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Fractal%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Fractal%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Maximl Labs": {
+    "slug": "maximl-labs",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Maximl%20Labs%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Maximl%20Labs%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "IndiaFirst Life": {
+    "slug": "indiafirst-life",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=IndiaFirst%20Life%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=IndiaFirst%20Life%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Quanteon Solutions": {
+    "slug": "quanteon-solutions",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Quanteon%20Solutions%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Quanteon%20Solutions%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Strelema": {
+    "slug": "strelema",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Strelema%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Strelema%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Talentmatics": {
+    "slug": "talentmatics",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Talentmatics%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Talentmatics%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Kadamtech": {
+    "slug": "kadamtech",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Kadamtech%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Kadamtech%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "IIT Bombay": {
+    "slug": "iit-bombay",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=IIT%20Bombay%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=IIT%20Bombay%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Jobbycart technologies private limited": {
+    "slug": "jobbycart-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Jobbycart%20technologies%20private%20limited%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Jobbycart%20technologies%20private%20limited%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Philodesign Technologies Inc": {
+    "slug": "philodesign-technologies",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Philodesign%20Technologies%20Inc%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Philodesign%20Technologies%20Inc%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "EasyIOL": {
+    "slug": "easyiol",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=EasyIOL%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=EasyIOL%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "Neevas": {
+    "slug": "neevas",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=Neevas%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=Neevas%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "VARITE INC": {
+    "slug": "varite",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=VARITE%20INC%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=VARITE%20INC%20interview%20questions%20AmbitionBox%20Glassdoor"
+  },
+  "APN Consulting, Inc.": {
+    "slug": "apn-consulting",
+    "exists": false,
+    "reviews_url": "https://www.google.com/search?q=APN%20Consulting%2C%20Inc.%20AmbitionBox%20reviews%20rating",
+    "interviews_url": "https://www.google.com/search?q=APN%20Consulting%2C%20Inc.%20interview%20questions%20AmbitionBox%20Glassdoor"
+  }
+}
